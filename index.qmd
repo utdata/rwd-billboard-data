@@ -43,6 +43,7 @@ Where the data comes from:
 How it comes together:
 
 - **notebooks/02-hot100-archive**: Combines different data sources to create the complete archive, saved into the `data-out` folder.
+- The Wednesday, January 3, 2018 edition was restored from the [2018 Python scrape](data-download/py-hot100/hot-100-2018.csv). The source uses `0` for entries without a previous rank, which the Hot 100 archive records as `NA`.
 
 ### Known Hot 100 data errors
 
