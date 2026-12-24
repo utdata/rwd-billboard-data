@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -73,14 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e268169e3b58a97b39eb04411ed87c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-152318a9d216bd11e0edffe94ae5ead5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -115,17 +116,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-check-charts.html">Various data checks</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-check-charts.html">Various data checks</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -136,7 +137,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Billboard Data</a> 
@@ -185,7 +186,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -196,12 +197,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#hot-100" id="toc-hot-100" class="nav-link" data-scroll-target="#hot-100">Hot 100</a></li>
   <li><a href="#billboard-200" id="toc-billboard-200" class="nav-link" data-scroll-target="#billboard-200">Billboard 200</a></li>
   <li><a href="#assignment-file" id="toc-assignment-file" class="nav-link" data-scroll-target="#assignment-file">Assignment file</a></li>
+  <li><a href="#duplicate-ranks-within-weeks" id="toc-duplicate-ranks-within-weeks" class="nav-link" data-scroll-target="#duplicate-ranks-within-weeks">Duplicate ranks within weeks</a>
+  <ul class="collapse">
+  <li><a href="#bb200-rank-checks" id="toc-bb200-rank-checks" class="nav-link" data-scroll-target="#bb200-rank-checks">bb200 rank checks</a></li>
+  <li><a href="#hot100-rank-checks" id="toc-hot100-rank-checks" class="nav-link" data-scroll-target="#hot100-rank-checks">hot100 rank checks</a></li>
+  </ul></li>
+  <li><a href="#duplicate-rows" id="toc-duplicate-rows" class="nav-link" data-scroll-target="#duplicate-rows">Duplicate rows</a></li>
+  <li><a href="#bb200-dupe-rows" id="toc-bb200-dupe-rows" class="nav-link" data-scroll-target="#bb200-dupe-rows">bb200 dupe rows</a>
+  <ul class="collapse">
+  <li><a href="#hot100-dupe-rows" id="toc-hot100-dupe-rows" class="nav-link" data-scroll-target="#hot100-dupe-rows">hot100 dupe rows</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
@@ -216,8 +227,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="hot-100" class="level2">
@@ -232,7 +242,7 @@ e.g.:
   problems(dat)</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Rows: 355600 Columns: 8
+<pre><code>Rows: 357000 Columns: 8
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr  (2): title, performer
@@ -245,7 +255,7 @@ date (1): chart_week
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>hot100 <span class="sc">%&gt;%</span>  <span class="fu">glimpse</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Rows: 355,600
+<pre><code>Rows: 357,000
 Columns: 8
 $ chart_week   &lt;date&gt; 2022-01-01, 2022-01-01, 2022-01-01, 2022-01-01, 2022-01-…
 $ current_week &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17…
@@ -268,7 +278,7 @@ $ wks_at_no1   &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["cnt"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"2026-09-26","2":"100"},{"1":"2026-09-19","2":"100"},{"1":"2026-09-12","2":"100"},{"1":"2026-09-05","2":"100"},{"1":"2026-08-29","2":"100"},{"1":"2026-08-22","2":"100"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["cnt"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"2026-12-26","2":"100"},{"1":"2026-12-19","2":"100"},{"1":"2026-12-12","2":"100"},{"1":"2026-12-05","2":"100"},{"1":"2026-11-28","2":"100"},{"1":"2026-11-21","2":"100"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -292,7 +302,13 @@ $ wks_at_no1   &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>bb200 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-out/billboard-200-current.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Rows: 620591 Columns: 8
+<pre><code>Warning: One or more parsing issues, call `problems()` on your data frame for details,
+e.g.:
+  dat &lt;- vroom(...)
+  problems(dat)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 623291 Columns: 8
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr  (2): title, performer
@@ -303,9 +319,9 @@ date (1): chart_week
 ℹ Use `spec()` to retrieve the full column specification for this data.
 ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>bb200 <span class="sc">|&gt;</span> <span class="fu">glimpse</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>bb200 <span class="sc">|&gt;</span> <span class="fu">glimpse</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Rows: 620,591
+<pre><code>Rows: 623,291
 Columns: 8
 $ chart_week   &lt;date&gt; 2021-01-02, 2021-01-02, 2021-01-02, 2021-01-02, 2021-01-…
 $ current_week &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17…
@@ -319,27 +335,27 @@ $ wks_at_no1   &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N
 </div>
 <p>See most recent charts</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>bb200 <span class="sc">|&gt;</span> </span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(chart_week) <span class="sc">|&gt;</span> </span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(chart_week <span class="sc">|&gt;</span> <span class="fu">desc</span>()) <span class="sc">|&gt;</span> </span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>bb200 <span class="sc">|&gt;</span> </span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(chart_week) <span class="sc">|&gt;</span> </span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(chart_week <span class="sc">|&gt;</span> <span class="fu">desc</span>()) <span class="sc">|&gt;</span> </span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"2026-09-26","2":"100"},{"1":"2026-09-19","2":"200"},{"1":"2026-09-12","2":"200"},{"1":"2026-09-05","2":"200"},{"1":"2026-08-29","2":"200"},{"1":"2026-08-22","2":"200"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"2026-12-26","2":"200"},{"1":"2026-12-19","2":"200"},{"1":"2026-12-12","2":"200"},{"1":"2026-12-05","2":"200"},{"1":"2026-11-28","2":"200"},{"1":"2026-11-21","2":"200"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
 </div>
 <p>Check counts less than 200</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>bb200 <span class="sc">|&gt;</span> </span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(chart_week) <span class="sc">|&gt;</span> </span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n <span class="sc">!=</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>bb200 <span class="sc">|&gt;</span> </span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(chart_week) <span class="sc">|&gt;</span> </span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n <span class="sc">!=</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"1967-04-15","2":"175"},{"1":"1967-04-22","2":"175"},{"1":"1967-04-29","2":"175"},{"1":"1967-05-06","2":"175"},{"1":"1967-09-16","2":"191"},{"1":"2026-09-26","2":"100"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"1967-04-15","2":"175"},{"1":"1967-04-22","2":"175"},{"1":"1967-04-29","2":"175"},{"1":"1967-05-06","2":"175"},{"1":"1967-09-16","2":"191"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -352,9 +368,9 @@ $ wks_at_no1   &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N
 <section id="assignment-file" class="level2">
 <h2 class="anchored" data-anchor-id="assignment-file">Assignment file</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>assign_hot100 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-out/hot100_assignment.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>assign_hot100 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-out/hot100_assignment.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Rows: 355600 Columns: 7
+<pre><code>Rows: 357000 Columns: 7
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (3): CHART WEEK, TITLE, PERFORMER
@@ -366,31 +382,170 @@ dbl (4): THIS WEEK, LAST WEEK, PEAK POS., WKS ON CHART
 </div>
 <p>Check the date:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>assign_hot100 <span class="sc">|&gt;</span> </span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">chart_week =</span> <span class="fu">mdy</span>(chart_week)) <span class="sc">|&gt;</span> </span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>assign_hot100 <span class="sc">|&gt;</span> </span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">chart_week =</span> <span class="fu">mdy</span>(chart_week)) <span class="sc">|&gt;</span> </span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   chart_week           this_week           title            performer     
- Min.   :1958-08-04   Min.   :  1.0   Length   :355600   Length   :355600  
- 1st Qu.:1975-08-21   1st Qu.: 26.0   N.unique : 27095   N.unique : 11308  
- Median :1992-09-01   Median : 51.0   N.blank  :     0   N.blank  :     0  
- Mean   :1992-09-01   Mean   : 50.5   Min.nchar:     1   Min.nchar:     1  
- 3rd Qu.:2009-09-13   3rd Qu.: 75.0   Max.nchar:    75   Max.nchar:   113  
- Max.   :2026-09-26   Max.   :100.0                                        
+ Min.   :1958-08-04   Min.   :  1.0   Length   :357000   Length   :357000  
+ 1st Qu.:1975-09-13   1st Qu.: 26.0   N.unique : 27180   N.unique : 11349  
+ Median :1992-10-20   Median : 51.0   N.blank  :     0   N.blank  :     0  
+ Mean   :1992-10-19   Mean   : 50.5   Min.nchar:     1   Min.nchar:     1  
+ 3rd Qu.:2009-11-28   3rd Qu.: 75.0   Max.nchar:    75   Max.nchar:   113  
+ Max.   :2026-12-26   Max.   :100.0                                        
                                                                            
-   last_week        peak_pos       wks_on_chart    
- Min.   :  0.0   Min.   :  1.00   Min.   :  1.000  
- 1st Qu.: 22.0   1st Qu.: 13.00   1st Qu.:  4.000  
- Median : 46.0   Median : 37.00   Median :  7.000  
- Mean   : 46.9   Mean   : 40.38   Mean   :  9.468  
- 3rd Qu.: 71.0   3rd Qu.: 65.00   3rd Qu.: 13.000  
- Max.   :100.0   Max.   :100.00   Max.   :112.000  
- NAs    :32460                                     </code></pre>
+   last_week         peak_pos       wks_on_chart    
+ Min.   :  0.00   Min.   :  1.00   Min.   :  1.000  
+ 1st Qu.: 22.00   1st Qu.: 13.00   1st Qu.:  4.000  
+ Median : 46.00   Median : 37.00   Median :  7.000  
+ Mean   : 46.88   Mean   : 40.35   Mean   :  9.499  
+ 3rd Qu.: 71.00   3rd Qu.: 65.00   3rd Qu.: 13.000  
+ Max.   :100.00   Max.   :100.00   Max.   :112.000  
+ NAs    :32471                                      </code></pre>
+</div>
+</div>
+</section>
+<section id="duplicate-ranks-within-weeks" class="level2">
+<h2 class="anchored" data-anchor-id="duplicate-ranks-within-weeks">Duplicate ranks within weeks</h2>
+<section id="bb200-rank-checks" class="level3">
+<h3 class="anchored" data-anchor-id="bb200-rank-checks">bb200 rank checks</h3>
+<p>In October 2026, a user noted there were some records where the same <code>current_week</code> ranking shows up more than once within the same chart.</p>
+<p>An example given was this:</p>
+<p>1968-06-01,123,The Everlovin’ World Of Eddy Arnold,Eddy Arnold,128,123,15,NA 1968-06-01,123,“Bill Cosby Is A Very Funny Fellow, Right!”,Bill Cosby,120,21,119,NA</p>
+<p>So let’s look at this ..</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># look at rows around it</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>bb200 <span class="sc">|&gt;</span> </span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(chart_week <span class="sc">==</span> <span class="st">"1968-06-01"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>((<span class="dv">123-5</span>)<span class="sc">:</span>(<span class="dv">123</span><span class="sc">+</span><span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["current_week"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["title"],"name":[3],"type":["chr"],"align":["left"]},{"label":["performer"],"name":[4],"type":["chr"],"align":["left"]},{"label":["last_week"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["peak_pos"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["wks_on_chart"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["wks_at_no1"],"name":[8],"type":["lgl"],"align":["right"]}],"data":[{"1":"1968-06-01","2":"118","3":"Soul Coaxing (Ame Caline)","4":"Raymond Lefevre and His Orchestra","5":"134","6":"118","7":"10","8":"NA"},{"1":"1968-06-01","2":"119","3":"Please Love Me Forever","4":"Bobby Vinton","5":"122","6":"41","7":"25","8":"NA"},{"1":"1968-06-01","2":"120","3":"My Cup Runneth Over","4":"Ed Ames","5":"123","6":"4","7":"66","8":"NA"},{"1":"1968-06-01","2":"121","3":"For Those In Love","4":"Percy Faith","5":"126","6":"121","7":"11","8":"NA"},{"1":"1968-06-01","2":"123","3":"The Everlovin' World Of Eddy Arnold","4":"Eddy Arnold","5":"128","6":"123","7":"15","8":"NA"},{"1":"1968-06-01","2":"123","3":"Bill Cosby Is A Very Funny Fellow, Right!","4":"Bill Cosby","5":"120","6":"21","7":"119","8":"NA"},{"1":"1968-06-01","2":"124","3":"Green Tambourine","4":"The Lemon Pipers","5":"125","6":"90","7":"16","8":"NA"},{"1":"1968-06-01","2":"125","3":"Man Of La Mancha","4":"Original Cast","5":"121","6":"31","7":"124","8":"NA"},{"1":"1968-06-01","2":"126","3":"Sergio Mendes & Brasil '66","4":"Sergio Mendes","5":"127","6":"7","7":"91","8":"NA"},{"1":"1968-06-01","2":"127","3":"Orpheus","4":"Orpheus","5":"119","6":"119","7":"13","8":"NA"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>So, it looks like there is no “122” and there are two “123”.</p>
+<p>Let’s see how often this happens. The poster said there were more:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>bb200_errors <span class="ot">&lt;-</span> bb200 <span class="sc">|&gt;</span> </span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(chart_week, current_week, <span class="at">name =</span> <span class="st">"dupes"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(dupes <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>bb200_errors</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["current_week"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["dupes"],"name":[3],"type":["int"],"align":["right"]}],"data":[{"1":"1968-04-27","2":"136","3":"2"},{"1":"1968-06-01","2":"123","3":"2"},{"1":"1969-01-18","2":"97","3":"2"},{"1":"1972-10-14","2":"137","3":"2"},{"1":"1974-09-07","2":"187","3":"2"},{"1":"1974-11-23","2":"134","3":"2"},{"1":"1977-09-17","2":"78","3":"2"},{"1":"1977-11-12","2":"145","3":"2"},{"1":"1981-01-31","2":"64","3":"2"},{"1":"1983-05-28","2":"27","3":"2"},{"1":"1983-05-28","2":"149","3":"2"},{"1":"1983-06-04","2":"28","3":"4"},{"1":"1983-06-04","2":"126","3":"4"},{"1":"1983-06-11","2":"35","3":"4"},{"1":"1983-06-11","2":"119","3":"4"},{"1":"1983-06-18","2":"34","3":"4"},{"1":"1983-06-18","2":"117","3":"4"},{"1":"1983-06-25","2":"33","3":"4"},{"1":"1983-06-25","2":"167","3":"4"},{"1":"1983-07-02","2":"46","3":"4"},{"1":"1983-07-02","2":"181","3":"4"},{"1":"1983-07-09","2":"52","3":"4"},{"1":"1983-07-16","2":"57","3":"2"},{"1":"1984-08-18","2":"62","3":"2"},{"1":"1984-08-18","2":"118","3":"2"},{"1":"1984-08-25","2":"62","3":"4"},{"1":"1984-08-25","2":"120","3":"4"},{"1":"1984-09-01","2":"75","3":"4"},{"1":"1984-09-01","2":"117","3":"4"},{"1":"1984-09-08","2":"74","3":"4"},{"1":"1984-09-08","2":"115","3":"4"},{"1":"1984-09-15","2":"75","3":"4"},{"1":"1984-09-15","2":"152","3":"4"},{"1":"1984-09-22","2":"85","3":"4"},{"1":"1984-09-29","2":"106","3":"2"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Let’s see if we can inspect all of them</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>bb200_error_rows <span class="ot">&lt;-</span> bb200_errors <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pmap</span>(\(chart_week, current_week, dupes) {</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    week <span class="ot">&lt;-</span> bb200 <span class="sc">|&gt;</span> <span class="fu">filter</span>(chart_week <span class="sc">==</span> .env<span class="sc">$</span>chart_week)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    first_dupe <span class="ot">&lt;-</span> <span class="fu">match</span>(current_week, week<span class="sc">$</span>current_week)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    week <span class="sc">|&gt;</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">slice</span>((first_dupe <span class="sc">-</span> <span class="dv">1</span>)<span class="sc">:</span>(first_dupe <span class="sc">+</span> .env<span class="sc">$</span>dupes <span class="sc">+</span> <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mutate</span>(<span class="at">error_rank =</span> .env<span class="sc">$</span>current_week, <span class="at">.before =</span> <span class="dv">1</span>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  }) <span class="sc">|&gt;</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>()</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>bb200_error_rows</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["error_rank"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["chart_week"],"name":[2],"type":["date"],"align":["right"]},{"label":["current_week"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["title"],"name":[4],"type":["chr"],"align":["left"]},{"label":["performer"],"name":[5],"type":["chr"],"align":["left"]},{"label":["last_week"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["peak_pos"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["wks_on_chart"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["wks_at_no1"],"name":[9],"type":["lgl"],"align":["right"]}],"data":[{"1":"136","2":"1968-04-27","3":"135","4":"Orpheus","5":"Orpheus","6":"135","7":"135","8":"8","9":"NA"},{"1":"136","2":"1968-04-27","3":"136","4":"John Mayall's Blues Breakers Crusade","5":"John Mayall","6":"143","7":"136","8":"11","9":"NA"},{"1":"136","2":"1968-04-27","3":"136","4":"Insight Out","5":"The Association","6":"138","7":"8","8":"41","9":"NA"},{"1":"136","2":"1968-04-27","3":"137","4":"I Never Loved A Man The Way I Love You","5":"Aretha Franklin","6":"111","7":"2","8":"56","9":"NA"},{"1":"136","2":"1968-04-27","3":"138","4":"$1,000,000.00 Weekend","5":"The Ventures","6":"103","7":"55","8":"19","9":"NA"},{"1":"123","2":"1968-06-01","3":"121","4":"For Those In Love","5":"Percy Faith","6":"126","7":"121","8":"11","9":"NA"},{"1":"123","2":"1968-06-01","3":"123","4":"The Everlovin' World Of Eddy Arnold","5":"Eddy Arnold","6":"128","7":"123","8":"15","9":"NA"},{"1":"123","2":"1968-06-01","3":"123","4":"Bill Cosby Is A Very Funny Fellow, Right!","5":"Bill Cosby","6":"120","7":"21","8":"119","9":"NA"},{"1":"123","2":"1968-06-01","3":"124","4":"Green Tambourine","5":"The Lemon Pipers","6":"125","7":"90","8":"16","9":"NA"},{"1":"123","2":"1968-06-01","3":"125","4":"Man Of La Mancha","5":"Original Cast","6":"121","7":"31","8":"124","9":"NA"},{"1":"97","2":"1969-01-18","3":"96","4":"The Super Hits, Vol. 3","5":"Various Artists","6":"95","7":"87","8":"9","9":"NA"},{"1":"97","2":"1969-01-18","3":"97","4":"In The Groove","5":"Marvin Gaye","6":"87","7":"87","8":"12","9":"NA"},{"1":"97","2":"1969-01-18","3":"97","4":"Farewell To The First Golden Era","5":"The Mamas & The Papas","6":"88","7":"5","8":"63","9":"NA"},{"1":"97","2":"1969-01-18","3":"98","4":"Star!","5":"Soundtrack","6":"103","7":"98","8":"13","9":"NA"},{"1":"97","2":"1969-01-18","3":"99","4":"Days Of Future Past","5":"The Moody Blues With The London Festival Orchestra (Knight)","6":"111","7":"27","8":"38","9":"NA"},{"1":"137","2":"1972-10-14","3":"136","4":"Colors Of The Day/The Best Of Judy Collins","5":"Judy Collins","6":"128","7":"37","8":"21","9":"NA"},{"1":"137","2":"1972-10-14","3":"137","4":"The Real McCoy","5":"Charlie Mccoy","6":"110","7":"98","8":"24","9":"NA"},{"1":"137","2":"1972-10-14","3":"137","4":"Alone Again (Naturally)","5":"Andy Williams","6":"156","7":"137","8":"3","9":"NA"},{"1":"137","2":"1972-10-14","3":"138","4":"All Day Music","5":"War","6":"119","7":"16","8":"48","9":"NA"},{"1":"137","2":"1972-10-14","3":"139","4":"Fragile","5":"Yes","6":"134","7":"4","8":"39","9":"NA"},{"1":"187","2":"1974-09-07","3":"186","4":"The Best Of Dave Mason","5":"Dave Mason","6":"186","7":"183","8":"9","9":"NA"},{"1":"187","2":"1974-09-07","3":"187","4":"Another Time","5":"Earth, Wind & Fire","6":"0","7":"187","8":"1","9":"NA"},{"1":"187","2":"1974-09-07","3":"187","4":"Paper Lace","5":"Paper Lace","6":"0","7":"187","8":"1","9":"NA"},{"1":"187","2":"1974-09-07","3":"188","4":"Super Taylor","5":"Johnnie Taylor","6":"190","7":"182","8":"8","9":"NA"},{"1":"187","2":"1974-09-07","3":"190","4":"I'm Leaving It All Up To You","5":"Donny & Marie Osmond","6":"0","7":"190","8":"1","9":"NA"},{"1":"134","2":"1974-11-23","3":"133","4":"An Anthology, Vol. II","5":"Duane Allman","6":"113","7":"49","8":"13","9":"NA"},{"1":"134","2":"1974-11-23","3":"134","4":"On The Beach","5":"Neil Young","6":"116","7":"16","8":"17","9":"NA"},{"1":"134","2":"1974-11-23","3":"134","4":"Illuminations","5":"Carlos Santana","6":"115","7":"79","8":"7","9":"NA"},{"1":"134","2":"1974-11-23","3":"136","4":"Friends & Smiley Smile","5":"The Beach Boys","6":"148","7":"136","8":"3","9":"NA"},{"1":"134","2":"1974-11-23","3":"137","4":"Neil Diamond/His 12 Greatest Hits","5":"Neil Diamond","6":"119","7":"29","8":"25","9":"NA"},{"1":"78","2":"1977-09-17","3":"77","4":"New York, New York","5":"Soundtrack","6":"59","7":"50","8":"10","9":"NA"},{"1":"78","2":"1977-09-17","3":"78","4":"Elvis' Golden Records","5":"Elvis Presley","6":"136","7":"78","8":"2","9":"NA"},{"1":"78","2":"1977-09-17","3":"78","4":"Hotel California","5":"Eagles","6":"89","7":"1","8":"39","9":"NA"},{"1":"78","2":"1977-09-17","3":"79","4":"Dreamboat Annie","5":"Heart","6":"79","7":"7","8":"76","9":"NA"},{"1":"78","2":"1977-09-17","3":"80","4":"Dance Band On The Titanic","5":"Harry Chapin","6":"0","7":"80","8":"1","9":"NA"},{"1":"145","2":"1977-11-12","3":"144","4":"Menagerie","5":"Bill Withers","6":"169","7":"144","8":"3","9":"NA"},{"1":"145","2":"1977-11-12","3":"145","4":"Live In The Air Age","5":"Be Bop Deluxe","6":"121","7":"65","8":"13","9":"NA"},{"1":"145","2":"1977-11-12","3":"145","4":"Bundle Of Joy","5":"Freddie Hubbard","6":"177","7":"145","8":"3","9":"NA"},{"1":"145","2":"1977-11-12","3":"146","4":"Blow It Out","5":"Tom Scott","6":"128","7":"87","8":"10","9":"NA"},{"1":"145","2":"1977-11-12","3":"147","4":"It Was Almost Like A Song","5":"Ronnie Milsap","6":"129","7":"97","8":"10","9":"NA"},{"1":"64","2":"1981-01-31","3":"62","4":"Shaved Fish","5":"John Lennon","6":"69","7":"12","8":"17","9":"NA"},{"1":"64","2":"1981-01-31","3":"64","4":"The Beatles 1967-1970","5":"The Beatles","6":"70","7":"1","8":"135","9":"NA"},{"1":"64","2":"1981-01-31","3":"64","4":"The Beatles 1962-1966","5":"The Beatles","6":"71","7":"3","8":"129","9":"NA"},{"1":"64","2":"1981-01-31","3":"65","4":"Irons In The Fire","5":"Teena Marie","6":"67","7":"38","8":"21","9":"NA"},{"1":"64","2":"1981-01-31","3":"66","4":"Hold Out","5":"Jackson Browne","6":"48","7":"1","8":"29","9":"NA"},{"1":"27","2":"1983-05-28","3":"26","4":"Outside/inside","5":"The Tubes","6":"27","7":"26","8":"9","9":"NA"},{"1":"27","2":"1983-05-28","3":"27","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"28","7":"15","8":"55","9":"NA"},{"1":"27","2":"1983-05-28","3":"27","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"165","7":"15","8":"55","9":"NA"},{"1":"27","2":"1983-05-28","3":"28","4":"Atf","5":"After The Fire","6":"26","7":"25","8":"12","9":"NA"},{"1":"27","2":"1983-05-28","3":"29","4":"Killer On The Rampage","5":"Eddy Grant","6":"40","7":"29","8":"6","9":"NA"},{"1":"149","2":"1983-05-28","3":"148","4":"Guardian Of The Light","5":"George Duke","6":"150","7":"148","8":"5","9":"NA"},{"1":"149","2":"1983-05-28","3":"149","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"28","7":"15","8":"55","9":"NA"},{"1":"149","2":"1983-05-28","3":"149","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"165","7":"15","8":"55","9":"NA"},{"1":"149","2":"1983-05-28","3":"150","4":"Forever, For Always, For Love","5":"Luther Vandross","6":"139","7":"20","8":"33","9":"NA"},{"1":"149","2":"1983-05-28","3":"151","4":"Corridors Of Power","5":"Gary Moore","6":"154","7":"151","8":"6","9":"NA"},{"1":"28","2":"1983-06-04","3":"27","4":"Kihnspiracy","5":"Greg Kihn Band","6":"24","7":"15","8":"13","9":"NA"},{"1":"28","2":"1983-06-04","3":"28","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"27","7":"15","8":"57","9":"NA"},{"1":"28","2":"1983-06-04","3":"28","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"27","7":"15","8":"57","9":"NA"},{"1":"28","2":"1983-06-04","3":"28","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"149","7":"15","8":"57","9":"NA"},{"1":"28","2":"1983-06-04","3":"28","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"149","7":"15","8":"57","9":"NA"},{"1":"28","2":"1983-06-04","3":"29","4":"Atf","5":"After The Fire","6":"28","7":"25","8":"13","9":"NA"},{"1":"28","2":"1983-06-04","3":"30","4":"Branigan 2","5":"Laura Branigan","6":"30","7":"30","8":"9","9":"NA"},{"1":"126","2":"1983-06-04","3":"125","4":"I Was The One","5":"Elvis Presley","6":"144","7":"125","8":"3","9":"NA"},{"1":"126","2":"1983-06-04","3":"126","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"27","7":"15","8":"57","9":"NA"},{"1":"126","2":"1983-06-04","3":"126","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"27","7":"15","8":"57","9":"NA"},{"1":"126","2":"1983-06-04","3":"126","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"149","7":"15","8":"57","9":"NA"},{"1":"126","2":"1983-06-04","3":"126","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"149","7":"15","8":"57","9":"NA"},{"1":"126","2":"1983-06-04","3":"127","4":"Off The Wall","5":"Michael Jackson","6":"138","7":"3","8":"99","9":"NA"},{"1":"126","2":"1983-06-04","3":"128","4":"Midnight Love","5":"Marvin Gaye","6":"103","7":"7","8":"29","9":"NA"},{"1":"35","2":"1983-06-11","3":"34","4":"Toto IV","5":"Toto","6":"26","7":"4","8":"60","9":"NA"},{"1":"35","2":"1983-06-11","3":"35","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"28","7":"15","8":"59","9":"NA"},{"1":"35","2":"1983-06-11","3":"35","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"28","7":"15","8":"59","9":"NA"},{"1":"35","2":"1983-06-11","3":"35","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"126","7":"15","8":"59","9":"NA"},{"1":"35","2":"1983-06-11","3":"35","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"126","7":"15","8":"59","9":"NA"},{"1":"35","2":"1983-06-11","3":"36","4":"Olivia's Greatest Hits, Vol. 2","5":"Olivia Newton-John","6":"39","7":"16","8":"36","9":"NA"},{"1":"35","2":"1983-06-11","3":"37","4":"Keyed Up","5":"Ronnie Milsap","6":"44","7":"37","8":"7","9":"NA"},{"1":"119","2":"1983-06-11","3":"118","4":"New Gold Dream (81-82-83-84)","5":"Simple Minds","6":"113","7":"69","8":"17","9":"NA"},{"1":"119","2":"1983-06-11","3":"119","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"28","7":"15","8":"59","9":"NA"},{"1":"119","2":"1983-06-11","3":"119","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"28","7":"15","8":"59","9":"NA"},{"1":"119","2":"1983-06-11","3":"119","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"126","7":"15","8":"59","9":"NA"},{"1":"119","2":"1983-06-11","3":"119","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"126","7":"15","8":"59","9":"NA"},{"1":"119","2":"1983-06-11","3":"120","4":"Cut","5":"Golden Earring","6":"102","7":"24","8":"27","9":"NA"},{"1":"119","2":"1983-06-11","3":"121","4":"The Dark Side Of The Moon","5":"Pink Floyd","6":"123","7":"1","8":"471","9":"NA"},{"1":"34","2":"1983-06-18","3":"33","4":"Return Of The Jedi","5":"Soundtrack","6":"124","7":"33","8":"2","9":"NA"},{"1":"34","2":"1983-06-18","3":"34","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"35","7":"15","8":"61","9":"NA"},{"1":"34","2":"1983-06-18","3":"34","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"35","7":"15","8":"61","9":"NA"},{"1":"34","2":"1983-06-18","3":"34","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"119","7":"15","8":"61","9":"NA"},{"1":"34","2":"1983-06-18","3":"34","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"119","7":"15","8":"61","9":"NA"},{"1":"34","2":"1983-06-18","3":"35","4":"Piece Of Mind","5":"Iron Maiden","6":"127","7":"35","8":"2","9":"NA"},{"1":"34","2":"1983-06-18","3":"36","4":"Visions","5":"Gladys Knight And The Pips","6":"42","7":"36","8":"5","9":"NA"},{"1":"117","2":"1983-06-18","3":"116","4":"The Genie (Themes & Variations From The TV Series 'Taxi')","5":"Bob James","6":"128","7":"116","8":"3","9":"NA"},{"1":"117","2":"1983-06-18","3":"117","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"35","7":"15","8":"61","9":"NA"},{"1":"117","2":"1983-06-18","3":"117","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"35","7":"15","8":"61","9":"NA"},{"1":"117","2":"1983-06-18","3":"117","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"119","7":"15","8":"61","9":"NA"},{"1":"117","2":"1983-06-18","3":"117","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"119","7":"15","8":"61","9":"NA"},{"1":"117","2":"1983-06-18","3":"118","4":"Fastway","5":"Fastway","6":"130","7":"118","8":"4","9":"NA"},{"1":"117","2":"1983-06-18","3":"119","4":"Sweet Dreams (Are Made Of This)","5":"Eurythmics","6":"134","7":"119","8":"4","9":"NA"},{"1":"33","2":"1983-06-25","3":"32","4":"Naked Eyes","5":"Naked Eyes","6":"32","7":"32","8":"11","9":"NA"},{"1":"33","2":"1983-06-25","3":"33","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"34","7":"15","8":"63","9":"NA"},{"1":"33","2":"1983-06-25","3":"33","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"34","7":"15","8":"63","9":"NA"},{"1":"33","2":"1983-06-25","3":"33","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"117","7":"15","8":"63","9":"NA"},{"1":"33","2":"1983-06-25","3":"33","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"117","7":"15","8":"63","9":"NA"},{"1":"33","2":"1983-06-25","3":"34","4":"Visions","5":"Gladys Knight And The Pips","6":"36","7":"34","8":"6","9":"NA"},{"1":"33","2":"1983-06-25","3":"35","4":"Too Low For Zero","5":"Elton John","6":"41","7":"35","8":"3","9":"NA"},{"1":"167","2":"1983-06-25","3":"166","4":"Head First","5":"Uriah Heep","6":"170","7":"166","8":"4","9":"NA"},{"1":"167","2":"1983-06-25","3":"167","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"34","7":"15","8":"63","9":"NA"},{"1":"167","2":"1983-06-25","3":"167","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"34","7":"15","8":"63","9":"NA"},{"1":"167","2":"1983-06-25","3":"167","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"117","7":"15","8":"63","9":"NA"},{"1":"167","2":"1983-06-25","3":"167","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"117","7":"15","8":"63","9":"NA"},{"1":"167","2":"1983-06-25","3":"168","4":"Sweat","5":"The System","6":"168","7":"94","8":"16","9":"NA"},{"1":"167","2":"1983-06-25","3":"169","4":"Fickle","5":"Michael Henderson","6":"172","7":"169","8":"4","9":"NA"},{"1":"46","2":"1983-07-02","3":"45","4":"Body Wishes","5":"Rod Stewart","6":"98","7":"45","8":"2","9":"NA"},{"1":"46","2":"1983-07-02","3":"46","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"33","7":"15","8":"65","9":"NA"},{"1":"46","2":"1983-07-02","3":"46","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"33","7":"15","8":"65","9":"NA"},{"1":"46","2":"1983-07-02","3":"46","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"167","7":"15","8":"65","9":"NA"},{"1":"46","2":"1983-07-02","3":"46","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"167","7":"15","8":"65","9":"NA"},{"1":"46","2":"1983-07-02","3":"47","4":"Billy Idol","5":"Billy Idol","6":"49","7":"47","8":"29","9":"NA"},{"1":"46","2":"1983-07-02","3":"48","4":"Metal Health","5":"Quiet Riot","6":"56","7":"48","8":"11","9":"NA"},{"1":"181","2":"1983-07-02","3":"180","4":"Cool Kids","5":"KIX","6":"181","7":"180","8":"6","9":"NA"},{"1":"181","2":"1983-07-02","3":"181","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"33","7":"15","8":"65","9":"NA"},{"1":"181","2":"1983-07-02","3":"181","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"33","7":"15","8":"65","9":"NA"},{"1":"181","2":"1983-07-02","3":"181","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"167","7":"15","8":"65","9":"NA"},{"1":"181","2":"1983-07-02","3":"181","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"167","7":"15","8":"65","9":"NA"},{"1":"181","2":"1983-07-02","3":"182","4":"Steve Arrington's Hall Of Fame: I","5":"Steve Arrington","6":"164","7":"101","8":"17","9":"NA"},{"1":"181","2":"1983-07-02","3":"183","4":"Dan Fogelberg/Greatest Hits","5":"Dan Fogelberg","6":"179","7":"15","8":"34","9":"NA"},{"1":"52","2":"1983-07-09","3":"51","4":"Naked Eyes","5":"Naked Eyes","6":"44","7":"32","8":"13","9":"NA"},{"1":"52","2":"1983-07-09","3":"52","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"46","7":"15","8":"66","9":"NA"},{"1":"52","2":"1983-07-09","3":"52","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"46","7":"15","8":"66","9":"NA"},{"1":"52","2":"1983-07-09","3":"52","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"181","7":"15","8":"66","9":"NA"},{"1":"52","2":"1983-07-09","3":"52","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"181","7":"15","8":"66","9":"NA"},{"1":"52","2":"1983-07-09","3":"53","4":"Information","5":"Dave Edmunds","6":"55","7":"53","8":"8","9":"NA"},{"1":"52","2":"1983-07-09","3":"54","4":"Pancho & Lefty","5":"Willie Nelson / Merle Haggard","6":"58","7":"54","8":"22","9":"NA"},{"1":"57","2":"1983-07-16","3":"56","4":"The Closer You Get","5":"Alabama","6":"50","7":"10","8":"17","9":"NA"},{"1":"57","2":"1983-07-16","3":"57","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"52","7":"15","8":"67","9":"NA"},{"1":"57","2":"1983-07-16","3":"57","4":"Jane Fonda's Workout Record","5":"Jane Fonda","6":"52","7":"15","8":"67","9":"NA"},{"1":"57","2":"1983-07-16","3":"58","4":"Take Another Picture","5":"Quarterflash","6":"113","7":"58","8":"2","9":"NA"},{"1":"57","2":"1983-07-16","3":"59","4":"Naked Eyes","5":"Naked Eyes","6":"51","7":"32","8":"14","9":"NA"},{"1":"62","2":"1984-08-18","3":"61","4":"Chicago 17","5":"Chicago","6":"57","7":"25","8":"12","9":"NA"},{"1":"62","2":"1984-08-18","3":"62","4":"Touch","5":"Eurythmics","6":"58","7":"7","8":"31","9":"NA"},{"1":"62","2":"1984-08-18","3":"62","4":"Touch","5":"Eurythmics","6":"118","7":"7","8":"31","9":"NA"},{"1":"62","2":"1984-08-18","3":"63","4":"Bananarama","5":"Bananarama","6":"74","7":"63","8":"12","9":"NA"},{"1":"62","2":"1984-08-18","3":"64","4":"Going For Broke","5":"Eddy Grant","6":"64","7":"64","8":"9","9":"NA"},{"1":"118","2":"1984-08-18","3":"117","4":"Don't Look Any Further","5":"Dennis Edwards","6":"117","7":"48","8":"25","9":"NA"},{"1":"118","2":"1984-08-18","3":"118","4":"Touch","5":"Eurythmics","6":"58","7":"7","8":"31","9":"NA"},{"1":"118","2":"1984-08-18","3":"118","4":"Touch","5":"Eurythmics","6":"118","7":"7","8":"31","9":"NA"},{"1":"118","2":"1984-08-18","3":"119","4":"Synchronicity","5":"The Police","6":"120","7":"1","8":"60","9":"NA"},{"1":"118","2":"1984-08-18","3":"120","4":"Dangerous","5":"Bar-Kays","6":"116","7":"52","8":"18","9":"NA"},{"1":"62","2":"1984-08-25","3":"61","4":"Reckoning","5":"R.E.M.","6":"59","7":"27","8":"17","9":"NA"},{"1":"62","2":"1984-08-25","3":"62","4":"Touch","5":"Eurythmics","6":"62","7":"7","8":"33","9":"NA"},{"1":"62","2":"1984-08-25","3":"62","4":"Touch","5":"Eurythmics","6":"62","7":"7","8":"33","9":"NA"},{"1":"62","2":"1984-08-25","3":"62","4":"Touch","5":"Eurythmics","6":"118","7":"7","8":"33","9":"NA"},{"1":"62","2":"1984-08-25","3":"62","4":"Touch","5":"Eurythmics","6":"118","7":"7","8":"33","9":"NA"},{"1":"62","2":"1984-08-25","3":"63","4":"All Fired Up","5":"Fastway","6":"71","7":"63","8":"6","9":"NA"},{"1":"62","2":"1984-08-25","3":"64","4":"Goodbye Cruel World","5":"Elvis Costello And The Attractions","6":"50","7":"35","8":"8","9":"NA"},{"1":"120","2":"1984-08-25","3":"119","4":"Don't Look Any Further","5":"Dennis Edwards","6":"117","7":"48","8":"26","9":"NA"},{"1":"120","2":"1984-08-25","3":"120","4":"Touch","5":"Eurythmics","6":"62","7":"7","8":"33","9":"NA"},{"1":"120","2":"1984-08-25","3":"120","4":"Touch","5":"Eurythmics","6":"62","7":"7","8":"33","9":"NA"},{"1":"120","2":"1984-08-25","3":"120","4":"Touch","5":"Eurythmics","6":"118","7":"7","8":"33","9":"NA"},{"1":"120","2":"1984-08-25","3":"120","4":"Touch","5":"Eurythmics","6":"118","7":"7","8":"33","9":"NA"},{"1":"120","2":"1984-08-25","3":"121","4":"The Pros & Cons Of Hitchhiking","5":"Roger Waters","6":"115","7":"31","8":"15","9":"NA"},{"1":"120","2":"1984-08-25","3":"122","4":"Reflections","5":"Rick James","6":"0","7":"122","8":"1","9":"NA"},{"1":"75","2":"1984-09-01","3":"74","4":"City of New Orleans","5":"Willie Nelson","6":"81","7":"74","8":"5","9":"NA"},{"1":"75","2":"1984-09-01","3":"75","4":"Touch","5":"Eurythmics","6":"62","7":"7","8":"35","9":"NA"},{"1":"75","2":"1984-09-01","3":"75","4":"Touch","5":"Eurythmics","6":"62","7":"7","8":"35","9":"NA"},{"1":"75","2":"1984-09-01","3":"75","4":"Touch","5":"Eurythmics","6":"120","7":"7","8":"35","9":"NA"},{"1":"75","2":"1984-09-01","3":"75","4":"Touch","5":"Eurythmics","6":"120","7":"7","8":"35","9":"NA"},{"1":"75","2":"1984-09-01","3":"76","4":"Dancin' on the Edge","5":"Lita Ford","6":"82","7":"76","8":"5","9":"NA"},{"1":"75","2":"1984-09-01","3":"77","4":"The Swing","5":"INXS","6":"78","7":"52","8":"15","9":"NA"},{"1":"117","2":"1984-09-01","3":"116","4":"Synchronicity","5":"The Police","6":"118","7":"1","8":"62","9":"NA"},{"1":"117","2":"1984-09-01","3":"117","4":"Touch","5":"Eurythmics","6":"62","7":"7","8":"35","9":"NA"},{"1":"117","2":"1984-09-01","3":"117","4":"Touch","5":"Eurythmics","6":"62","7":"7","8":"35","9":"NA"},{"1":"117","2":"1984-09-01","3":"117","4":"Touch","5":"Eurythmics","6":"120","7":"7","8":"35","9":"NA"},{"1":"117","2":"1984-09-01","3":"117","4":"Touch","5":"Eurythmics","6":"120","7":"7","8":"35","9":"NA"},{"1":"117","2":"1984-09-01","3":"118","4":"Sound-System","5":"Herbie Hancock","6":"0","7":"118","8":"1","9":"NA"},{"1":"117","2":"1984-09-01","3":"119","4":"Busy Body","5":"Luther Vandross","6":"110","7":"32","8":"37","9":"NA"},{"1":"74","2":"1984-09-08","3":"73","4":"Goodbye Cruel World","5":"Elvis Costello And The Attractions","6":"62","7":"35","8":"10","9":"NA"},{"1":"74","2":"1984-09-08","3":"74","4":"Touch","5":"Eurythmics","6":"75","7":"7","8":"37","9":"NA"},{"1":"74","2":"1984-09-08","3":"74","4":"Touch","5":"Eurythmics","6":"75","7":"7","8":"37","9":"NA"},{"1":"74","2":"1984-09-08","3":"74","4":"Touch","5":"Eurythmics","6":"117","7":"7","8":"37","9":"NA"},{"1":"74","2":"1984-09-08","3":"74","4":"Touch","5":"Eurythmics","6":"117","7":"7","8":"37","9":"NA"},{"1":"74","2":"1984-09-08","3":"75","4":"Roll On","5":"Alabama","6":"78","7":"21","8":"31","9":"NA"},{"1":"74","2":"1984-09-08","3":"76","4":"Legend: The Best Of...","5":"Bob Marley And The Wailers","6":"88","7":"76","8":"4","9":"NA"},{"1":"115","2":"1984-09-08","3":"114","4":"The Karate Kid","5":"Soundtrack","6":"120","7":"114","8":"8","9":"NA"},{"1":"115","2":"1984-09-08","3":"115","4":"Touch","5":"Eurythmics","6":"75","7":"7","8":"37","9":"NA"},{"1":"115","2":"1984-09-08","3":"115","4":"Touch","5":"Eurythmics","6":"75","7":"7","8":"37","9":"NA"},{"1":"115","2":"1984-09-08","3":"115","4":"Touch","5":"Eurythmics","6":"117","7":"7","8":"37","9":"NA"},{"1":"115","2":"1984-09-08","3":"115","4":"Touch","5":"Eurythmics","6":"117","7":"7","8":"37","9":"NA"},{"1":"115","2":"1984-09-08","3":"116","4":"Electric Dreams","5":"Soundtrack","6":"144","7":"116","8":"2","9":"NA"},{"1":"115","2":"1984-09-08","3":"117","4":"Just The Way You Like It","5":"The S.O.S. Band","6":"179","7":"117","8":"2","9":"NA"},{"1":"75","2":"1984-09-15","3":"74","4":"Beat Street","5":"Soundtrack","6":"64","7":"14","8":"16","9":"NA"},{"1":"75","2":"1984-09-15","3":"75","4":"Touch","5":"Eurythmics","6":"74","7":"7","8":"39","9":"NA"},{"1":"75","2":"1984-09-15","3":"75","4":"Touch","5":"Eurythmics","6":"74","7":"7","8":"39","9":"NA"},{"1":"75","2":"1984-09-15","3":"75","4":"Touch","5":"Eurythmics","6":"115","7":"7","8":"39","9":"NA"},{"1":"75","2":"1984-09-15","3":"75","4":"Touch","5":"Eurythmics","6":"115","7":"7","8":"39","9":"NA"},{"1":"75","2":"1984-09-15","3":"76","4":"Goodbye Cruel World","5":"Elvis Costello And The Attractions","6":"73","7":"35","8":"11","9":"NA"},{"1":"75","2":"1984-09-15","3":"77","4":"Access All Areas","5":"Spyro Gyra","6":"77","7":"59","8":"10","9":"NA"},{"1":"152","2":"1984-09-15","3":"151","4":"Let The Music Play","5":"Shannon","6":"118","7":"32","8":"32","9":"NA"},{"1":"152","2":"1984-09-15","3":"152","4":"Touch","5":"Eurythmics","6":"74","7":"7","8":"39","9":"NA"},{"1":"152","2":"1984-09-15","3":"152","4":"Touch","5":"Eurythmics","6":"74","7":"7","8":"39","9":"NA"},{"1":"152","2":"1984-09-15","3":"152","4":"Touch","5":"Eurythmics","6":"115","7":"7","8":"39","9":"NA"},{"1":"152","2":"1984-09-15","3":"152","4":"Touch","5":"Eurythmics","6":"115","7":"7","8":"39","9":"NA"},{"1":"152","2":"1984-09-15","3":"153","4":"Lady","5":"One Way","6":"124","7":"58","8":"17","9":"NA"},{"1":"152","2":"1984-09-15","3":"154","4":"Best Of Kansas","5":"Kansas","6":"162","7":"154","8":"2","9":"NA"},{"1":"85","2":"1984-09-22","3":"84","4":"Right By You","5":"Stephen Stills","6":"115","7":"84","8":"4","9":"NA"},{"1":"85","2":"1984-09-22","3":"85","4":"Touch","5":"Eurythmics","6":"75","7":"7","8":"40","9":"NA"},{"1":"85","2":"1984-09-22","3":"85","4":"Touch","5":"Eurythmics","6":"75","7":"7","8":"40","9":"NA"},{"1":"85","2":"1984-09-22","3":"85","4":"Touch","5":"Eurythmics","6":"152","7":"7","8":"40","9":"NA"},{"1":"85","2":"1984-09-22","3":"85","4":"Touch","5":"Eurythmics","6":"152","7":"7","8":"40","9":"NA"},{"1":"85","2":"1984-09-22","3":"86","4":"Access All Areas","5":"Spyro Gyra","6":"77","7":"59","8":"11","9":"NA"},{"1":"85","2":"1984-09-22","3":"87","4":"Greatest Hits, Vol. 2","5":"The Oak Ridge Boys","6":"113","7":"87","8":"3","9":"NA"},{"1":"106","2":"1984-09-29","3":"105","4":"Bon Jovi","5":"Bon Jovi","6":"98","7":"43","8":"32","9":"NA"},{"1":"106","2":"1984-09-29","3":"106","4":"Touch","5":"Eurythmics","6":"85","7":"7","8":"41","9":"NA"},{"1":"106","2":"1984-09-29","3":"106","4":"Touch","5":"Eurythmics","6":"85","7":"7","8":"41","9":"NA"},{"1":"106","2":"1984-09-29","3":"107","4":"Be My Lover","5":"O'Bryan","6":"104","7":"64","8":"19","9":"NA"},{"1":"106","2":"1984-09-29","3":"108","4":"Now","5":"Patrice Rushen","6":"113","7":"40","8":"16","9":"NA"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="hot100-rank-checks" class="level3">
+<h3 class="anchored" data-anchor-id="hot100-rank-checks">hot100 rank checks</h3>
+<p>Let’s also check the Hot 100:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>hot100_errors <span class="ot">&lt;-</span> hot100 <span class="sc">|&gt;</span> </span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(chart_week, current_week, <span class="at">name =</span> <span class="st">"dupes"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(dupes <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>hot100_errors</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["current_week"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["dupes"],"name":[3],"type":["int"],"align":["right"]}],"data":[{"1":"1958-08-04","2":"50","3":"2"},{"1":"1958-08-04","2":"63","3":"2"},{"1":"1958-08-04","2":"74","3":"2"},{"1":"1958-08-11","2":"9","3":"2"},{"1":"1958-08-11","2":"81","3":"2"},{"1":"1958-08-18","2":"5","3":"2"},{"1":"1958-08-18","2":"71","3":"2"},{"1":"1958-08-18","2":"81","3":"2"},{"1":"1958-08-25","2":"8","3":"2"},{"1":"1960-03-14","2":"26","3":"2"},{"1":"1961-01-30","2":"34","3":"2"},{"1":"1961-04-03","2":"19","3":"2"},{"1":"1961-04-10","2":"29","3":"2"},{"1":"1961-08-21","2":"59","3":"2"},{"1":"1961-08-28","2":"69","3":"2"},{"1":"1961-12-25","2":"70","3":"2"},{"1":"1966-04-09","2":"48","3":"2"},{"1":"1971-06-19","2":"30","3":"2"},{"1":"1976-05-29","2":"43","3":"2"},{"1":"1976-07-10","2":"59","3":"2"},{"1":"1977-01-22","2":"18","3":"2"},{"1":"1977-08-13","2":"66","3":"2"},{"1":"1977-08-20","2":"68","3":"2"},{"1":"1978-02-04","2":"58","3":"2"},{"1":"1978-05-27","2":"18","3":"2"},{"1":"1978-11-11","2":"53","3":"2"},{"1":"1978-12-09","2":"15","3":"2"},{"1":"1984-02-18","2":"67","3":"2"},{"1":"1989-03-11","2":"98","3":"2"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>hot100_error_rows <span class="ot">&lt;-</span> hot100_errors <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pmap</span>(\(chart_week, current_week, dupes) {</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    week <span class="ot">&lt;-</span> hot100 <span class="sc">|&gt;</span> <span class="fu">filter</span>(chart_week <span class="sc">==</span> .env<span class="sc">$</span>chart_week)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    first_dupe <span class="ot">&lt;-</span> <span class="fu">match</span>(current_week, week<span class="sc">$</span>current_week)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    week <span class="sc">|&gt;</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">slice</span>((first_dupe <span class="sc">-</span> <span class="dv">1</span>)<span class="sc">:</span>(first_dupe <span class="sc">+</span> .env<span class="sc">$</span>dupes <span class="sc">+</span> <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mutate</span>(<span class="at">error_rank =</span> .env<span class="sc">$</span>current_week, <span class="at">.before =</span> <span class="dv">1</span>)</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  }) <span class="sc">|&gt;</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>()</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>hot100_error_rows</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["error_rank"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["chart_week"],"name":[2],"type":["date"],"align":["right"]},{"label":["current_week"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["title"],"name":[4],"type":["chr"],"align":["left"]},{"label":["performer"],"name":[5],"type":["chr"],"align":["left"]},{"label":["last_week"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["peak_pos"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["wks_on_chart"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["wks_at_no1"],"name":[9],"type":["lgl"],"align":["right"]}],"data":[{"1":"50","2":"1958-08-04","3":"49","4":"All I Have To Do Is Dream","5":"The Everly Brothers","6":"NA","7":"49","8":"1","9":"NA"},{"1":"50","2":"1958-08-04","3":"50","4":"By The Light Of The Silvery Moon","5":"Jimmy Bowen with the Rhythm Orchids","6":"NA","7":"50","8":"1","9":"NA"},{"1":"50","2":"1958-08-04","3":"50","4":"Baubles, Bangles And Beads","5":"The Kirby Stone Four","6":"NA","7":"50","8":"1","9":"NA"},{"1":"50","2":"1958-08-04","3":"52","4":"Early In The Morning","5":"The Rinky-Dinks","6":"NA","7":"52","8":"1","9":"NA"},{"1":"50","2":"1958-08-04","3":"53","4":"Come Closer To Me (Acercate Mas)","5":"Nat King Cole","6":"NA","7":"53","8":"1","9":"NA"},{"1":"63","2":"1958-08-04","3":"62","4":"For Your Love","5":"Ed Townsend","6":"NA","7":"62","8":"1","9":"NA"},{"1":"63","2":"1958-08-04","3":"63","4":"Padre","5":"Toni Arden","6":"NA","7":"63","8":"1","9":"NA"},{"1":"63","2":"1958-08-04","3":"63","4":"High School Confidential","5":"Jerry Lee Lewis And His Pumping Piano","6":"NA","7":"63","8":"1","9":"NA"},{"1":"63","2":"1958-08-04","3":"65","4":"You're Making A Mistake","5":"The Platters","6":"NA","7":"65","8":"1","9":"NA"},{"1":"63","2":"1958-08-04","3":"66","4":"Delicious!","5":"Jim Backus & Friend","6":"NA","7":"66","8":"1","9":"NA"},{"1":"74","2":"1958-08-04","3":"73","4":"Hey Girl - Hey Boy","5":"Oscar McLollie and Jeanette Baker","6":"NA","7":"73","8":"1","9":"NA"},{"1":"74","2":"1958-08-04","3":"74","4":"Win Your Love For Me","5":"Sam Cooke","6":"NA","7":"74","8":"1","9":"NA"},{"1":"74","2":"1958-08-04","3":"74","4":"Gotta Have Rain","5":"Eydie Gorme","6":"NA","7":"74","8":"1","9":"NA"},{"1":"74","2":"1958-08-04","3":"76","4":"Midnight","5":"Paul Anka","6":"NA","7":"76","8":"1","9":"NA"},{"1":"74","2":"1958-08-04","3":"77","4":"Happy Years","5":"The Diamonds","6":"NA","7":"77","8":"1","9":"NA"},{"1":"9","2":"1958-08-11","3":"8","4":"Rebel-'rouser","5":"Duane Eddy His Twangy Guitar And The Rebels","6":"6","7":"6","8":"2","9":"NA"},{"1":"9","2":"1958-08-11","3":"9","4":"Just A Dream","5":"Jimmy Clanton And His Rockets","6":"12","7":"9","8":"2","9":"NA"},{"1":"9","2":"1958-08-11","3":"9","4":"Willie And The Hand Jive","5":"The Johnny Otis Show","6":"9","7":"9","8":"2","9":"NA"},{"1":"9","2":"1958-08-11","3":"11","4":"Yakety Yak","5":"The Coasters","6":"7","7":"7","8":"2","9":"NA"},{"1":"9","2":"1958-08-11","3":"12","4":"If Dreams Came True","5":"Pat Boone","6":"14","7":"12","8":"2","9":"NA"},{"1":"81","2":"1958-08-11","3":"80","4":"Happy Years","5":"The Diamonds","6":"77","7":"77","8":"2","9":"NA"},{"1":"81","2":"1958-08-11","3":"81","4":"Young And Warm And Wonderful","5":"Tony Bennett","6":"59","7":"59","8":"2","9":"NA"},{"1":"81","2":"1958-08-11","3":"81","4":"Looking Back","5":"Nat King Cole","6":"NA","7":"81","8":"1","9":"NA"},{"1":"81","2":"1958-08-11","3":"83","4":"Jealousy","5":"Kitty Wells","6":"87","7":"83","8":"2","9":"NA"},{"1":"81","2":"1958-08-11","3":"84","4":"You're A Sweetheart","5":"Little Willie John","6":"NA","7":"84","8":"1","9":"NA"},{"1":"5","2":"1958-08-18","3":"4","4":"Poor Little Fool","5":"Ricky Nelson","6":"1","7":"1","8":"3","9":"NA"},{"1":"5","2":"1958-08-18","3":"5","4":"Patricia","5":"Perez Prado And His Orchestra","6":"3","7":"2","8":"3","9":"NA"},{"1":"5","2":"1958-08-18","3":"5","4":"Just A Dream","5":"Jimmy Clanton And His Rockets","6":"9","7":"5","8":"3","9":"NA"},{"1":"5","2":"1958-08-18","3":"7","4":"When","5":"Kalin Twins","6":"5","7":"5","8":"3","9":"NA"},{"1":"5","2":"1958-08-18","3":"8","4":"Rebel-'rouser","5":"Duane Eddy His Twangy Guitar And The Rebels","6":"8","7":"6","8":"3","9":"NA"},{"1":"71","2":"1958-08-18","3":"70","4":"No Chemise, Please","5":"Gerry Granahan","6":"59","7":"36","8":"3","9":"NA"},{"1":"71","2":"1958-08-18","3":"71","4":"Padre","5":"Toni Arden","6":"65","7":"63","8":"3","9":"NA"},{"1":"71","2":"1958-08-18","3":"71","4":"Lazy Summer Night","5":"The Four Preps","6":"NA","7":"71","8":"1","9":"NA"},{"1":"71","2":"1958-08-18","3":"73","4":"Happy Years","5":"The Diamonds","6":"80","7":"73","8":"3","9":"NA"},{"1":"71","2":"1958-08-18","3":"74","4":"Summertime, Summertime","5":"The Jamies","6":"NA","7":"74","8":"1","9":"NA"},{"1":"81","2":"1958-08-18","3":"80","4":"Let's Go Steady For The Summer","5":"The Three G's","6":"75","7":"55","8":"3","9":"NA"},{"1":"81","2":"1958-08-18","3":"81","4":"Gas Money","5":"Jan & Arnie","6":"NA","7":"81","8":"1","9":"NA"},{"1":"81","2":"1958-08-18","3":"81","4":"The Purple People Eater","5":"Sheb Wooley","6":"47","7":"24","8":"3","9":"NA"},{"1":"81","2":"1958-08-18","3":"83","4":"Cerveza","5":"Boots Brown And His Blockbusters","6":"88","7":"83","8":"2","9":"NA"},{"1":"81","2":"1958-08-18","3":"84","4":"Blip Blop","5":"Bill Doggett","6":"NA","7":"82","8":"2","9":"NA"},{"1":"8","2":"1958-08-25","3":"7","4":"Patricia","5":"Perez Prado And His Orchestra","6":"5","7":"2","8":"4","9":"NA"},{"1":"8","2":"1958-08-25","3":"8","4":"Born Too Late","5":"Poni-Tails","6":"16","7":"8","8":"4","9":"NA"},{"1":"8","2":"1958-08-25","3":"8","4":"Fever","5":"Peggy Lee","6":"9","7":"8","8":"4","9":"NA"},{"1":"8","2":"1958-08-25","3":"10","4":"When","5":"Kalin Twins","6":"7","7":"5","8":"4","9":"NA"},{"1":"8","2":"1958-08-25","3":"11","4":"Rebel-'rouser","5":"Duane Eddy His Twangy Guitar And The Rebels","6":"8","7":"6","8":"4","9":"NA"},{"1":"26","2":"1960-03-14","3":"25","4":"Delaware","5":"Perry Como","6":"22","7":"22","8":"6","9":"NA"},{"1":"26","2":"1960-03-14","3":"26","4":"Down By The Station","5":"The Four Preps","6":"18","7":"13","8":"12","9":"NA"},{"1":"26","2":"1960-03-14","3":"26","4":"Mama","5":"Connie Francis","6":"46","7":"26","8":"4","9":"NA"},{"1":"26","2":"1960-03-14","3":"27","4":"Lonely Blue Boy","5":"Conway Twitty","6":"14","7":"6","8":"12","9":"NA"},{"1":"26","2":"1960-03-14","3":"28","4":"Outside My Window","5":"The Fleetwoods","6":"30","7":"28","8":"5","9":"NA"},{"1":"34","2":"1961-01-30","3":"33","4":"All In My Mind","5":"Maxine Brown","6":"47","7":"33","8":"5","9":"NA"},{"1":"34","2":"1961-01-30","3":"34","4":"Baby Sittin' Boogie","5":"Buzz Clifford","6":"55","7":"34","8":"4","9":"NA"},{"1":"34","2":"1961-01-30","3":"34","4":"Spanish Harlem","5":"Ben E. King","6":"45","7":"34","8":"5","9":"NA"},{"1":"34","2":"1961-01-30","3":"36","4":"Lovey Dovey","5":"Buddy Knox","6":"25","7":"25","8":"7","9":"NA"},{"1":"34","2":"1961-01-30","3":"37","4":"Main Theme from Exodus (Ari's Theme)","5":"Mantovani & His Orch.","6":"31","7":"31","8":"11","9":"NA"},{"1":"19","2":"1961-04-03","3":"18","4":"Take Good Care Of Her","5":"Adam Wade","6":"24","7":"18","8":"4","9":"NA"},{"1":"19","2":"1961-04-03","3":"19","4":"Baby Blue","5":"The Echoes","6":"27","7":"19","8":"5","9":"NA"},{"1":"19","2":"1961-04-03","3":"19","4":"You Can Depend On Me","5":"Brenda Lee","6":"62","7":"19","8":"2","9":"NA"},{"1":"19","2":"1961-04-03","3":"20","4":"Model Girl","5":"Johnny Maestro","6":"20","7":"20","8":"9","9":"NA"},{"1":"19","2":"1961-04-03","3":"21","4":"One Mint Julep","5":"Ray Charles","6":"32","7":"21","8":"5","9":"NA"},{"1":"29","2":"1961-04-10","3":"28","4":"Tonight My Love, Tonight","5":"Paul Anka","6":"22","7":"22","8":"5","9":"NA"},{"1":"29","2":"1961-04-10","3":"29","4":"Hide Away","5":"Freddy King","6":"35","7":"29","8":"6","9":"NA"},{"1":"29","2":"1961-04-10","3":"29","4":"You Can Depend On Me","5":"Brenda Lee","6":"19","7":"19","8":"3","9":"NA"},{"1":"29","2":"1961-04-10","3":"30","4":"Find Another Girl","5":"Jerry Butler","6":"34","7":"30","8":"6","9":"NA"},{"1":"29","2":"1961-04-10","3":"31","4":"Ebony Eyes","5":"The Everly Brothers","6":"17","7":"8","8":"11","9":"NA"},{"1":"59","2":"1961-08-21","3":"58","4":"Water Boy","5":"Don Shirley Trio","6":"66","7":"58","8":"6","9":"NA"},{"1":"59","2":"1961-08-21","3":"59","4":"Mexico","5":"Bob Moore and His Orch.","6":"91","7":"59","8":"2","9":"NA"},{"1":"59","2":"1961-08-21","3":"59","4":"Missing You","5":"Ray Peterson","6":"63","7":"59","8":"4","9":"NA"},{"1":"59","2":"1961-08-21","3":"60","4":"Candy Man","5":"Roy Orbison","6":"69","7":"60","8":"3","9":"NA"},{"1":"59","2":"1961-08-21","3":"61","4":"Little Sister","5":"Elvis Presley","6":"NA","7":"61","8":"1","9":"NA"},{"1":"69","2":"1961-08-28","3":"68","4":"Roll Over Beethoven","5":"The Velaires","6":"81","7":"68","8":"3","9":"NA"},{"1":"69","2":"1961-08-28","3":"69","4":"Mexico","5":"Bob Moore and His Orch.","6":"59","7":"59","8":"3","9":"NA"},{"1":"69","2":"1961-08-28","3":"69","4":"One Track Mind","5":"Bobby Lewis","6":"NA","7":"69","8":"1","9":"NA"},{"1":"69","2":"1961-08-28","3":"70","4":"Back Beat No. 1","5":"The Rondels","6":"72","7":"70","8":"3","9":"NA"},{"1":"69","2":"1961-08-28","3":"71","4":"Don't Cry No More","5":"Bobby Bland","6":"79","7":"71","8":"4","9":"NA"},{"1":"70","2":"1961-12-25","3":"69","4":"Flying Circle","5":"Frank Slay And His Orchestra","6":"78","7":"69","8":"3","9":"NA"},{"1":"70","2":"1961-12-25","3":"70","4":"Letter Full Of Tears","5":"Gladys Knight And The Pips","6":"80","7":"70","8":"3","9":"NA"},{"1":"70","2":"1961-12-25","3":"70","4":"It's All Because","5":"Linda Scott","6":"50","7":"50","8":"7","9":"NA"},{"1":"70","2":"1961-12-25","3":"72","4":"Room Full Of Tears","5":"The Drifters","6":"83","7":"72","8":"2","9":"NA"},{"1":"70","2":"1961-12-25","3":"73","4":"Dreamy Eyes","5":"Johnny Tillotson","6":"85","7":"63","8":"13","9":"NA"},{"1":"48","2":"1966-04-09","3":"47","4":"The Cheater","5":"Bob Kuban And The In-Men","6":"31","7":"12","8":"11","9":"NA"},{"1":"48","2":"1966-04-09","3":"48","4":"Outside The Gates Of Heaven","5":"Lou Christie","6":"49","7":"48","8":"6","9":"NA"},{"1":"48","2":"1966-04-09","3":"48","4":"Please Don't Stop Loving Me","5":"Elvis Presley","6":"58","7":"48","8":"4","9":"NA"},{"1":"48","2":"1966-04-09","3":"50","4":"Time","5":"Pozo Seco Singers","6":"47","7":"47","8":"7","9":"NA"},{"1":"48","2":"1966-04-09","3":"51","4":"One Track Mind","5":"The Knickerbockers","6":"62","7":"51","8":"4","9":"NA"},{"1":"30","2":"1971-06-19","3":"29","4":"Puppet Man/Resurrection Shuffle","5":"Tom Jones","6":"37","7":"29","8":"5","9":"NA"},{"1":"30","2":"1971-06-19","3":"30","4":"Never Can Say Goodbye","5":"Jackson 5","6":"14","7":"2","8":"12","9":"NA"},{"1":"30","2":"1971-06-19","3":"30","4":"Never Can Say Goodbye","5":"Isaac Hayes","6":"33","7":"30","8":"6","9":"NA"},{"1":"30","2":"1971-06-19","3":"31","4":"Albert Flasher/Broken","5":"The Guess Who","6":"34","7":"31","8":"10","9":"NA"},{"1":"30","2":"1971-06-19","3":"32","4":"Right On The Tip Of My Tongue","5":"Brenda & The Tabulations","6":"23","7":"23","8":"12","9":"NA"},{"1":"43","2":"1976-05-29","3":"42","4":"Take The Money And Run","5":"Steve Miller","6":"56","7":"42","8":"4","9":"NA"},{"1":"43","2":"1976-05-29","3":"43","4":"Happy Music","5":"The Blackbyrds","6":"19","7":"19","8":"13","9":"NA"},{"1":"43","2":"1976-05-29","3":"43","4":"Dance Wit Me","5":"Rufus Featuring Chaka Khan","6":"53","7":"43","8":"5","9":"NA"},{"1":"43","2":"1976-05-29","3":"44","4":"Afternoon Delight","5":"Starland Vocal Band","6":"66","7":"44","8":"4","9":"NA"},{"1":"43","2":"1976-05-29","3":"46","4":"That's Where The Happy People Go","5":"The Trammps","6":"57","7":"46","8":"8","9":"NA"},{"1":"59","2":"1976-07-10","3":"58","4":"A Little Bit More","5":"Dr. Hook","6":"62","7":"58","8":"4","9":"NA"},{"1":"59","2":"1976-07-10","3":"59","4":"Foxy Lady","5":"Crown Heights Affair","6":"63","7":"59","8":"8","9":"NA"},{"1":"59","2":"1976-07-10","3":"59","4":"Heaven Must Be Missing An Angel (part 1)","5":"Tavares","6":"44","7":"44","8":"6","9":"NA"},{"1":"59","2":"1976-07-10","3":"60","4":"That's Where The Happy People Go","5":"The Trammps","6":"29","7":"27","8":"14","9":"NA"},{"1":"59","2":"1976-07-10","3":"61","4":"Who'd She Coo?","5":"Ohio Players","6":"71","7":"61","8":"3","9":"NA"},{"1":"18","2":"1977-01-22","3":"17","4":"Livin' Thing","5":"Electric Light Orchestra","6":"13","7":"13","8":"14","9":"NA"},{"1":"18","2":"1977-01-22","3":"18","4":"Fly Like An Eagle","5":"Steve Miller","6":"28","7":"18","8":"6","9":"NA"},{"1":"18","2":"1977-01-22","3":"18","4":"Jeans On","5":"David Dundas","6":"22","7":"18","8":"16","9":"NA"},{"1":"18","2":"1977-01-22","3":"20","4":"Evergreen (Love Theme From \"A Star Is Born\")","5":"Barbra Streisand","6":"35","7":"20","8":"7","9":"NA"},{"1":"18","2":"1977-01-22","3":"21","4":"Weekend In New England","5":"Barry Manilow","6":"26","7":"21","8":"9","9":"NA"},{"1":"66","2":"1977-08-13","3":"65","4":"Down The Hall","5":"The 4 Seasons","6":"69","7":"65","8":"5","9":"NA"},{"1":"66","2":"1977-08-13","3":"66","4":"See You When I Git There","5":"Lou Rawls","6":"70","7":"66","8":"4","9":"NA"},{"1":"66","2":"1977-08-13","3":"66","4":"O-H-I-O","5":"Ohio Players","6":"76","7":"66","8":"4","9":"NA"},{"1":"66","2":"1977-08-13","3":"67","4":"Baby Don't Change Your Mind","5":"Gladys Knight And The Pips","6":"67","7":"52","8":"10","9":"NA"},{"1":"66","2":"1977-08-13","3":"69","4":"Daytime Friends","5":"Kenny Rogers","6":"82","7":"69","8":"2","9":"NA"},{"1":"68","2":"1977-08-20","3":"67","4":"Baby Don't Change Your Mind","5":"Gladys Knight And The Pips","6":"67","7":"52","8":"11","9":"NA"},{"1":"68","2":"1977-08-20","3":"68","4":"See You When I Git There","5":"Lou Rawls","6":"66","7":"66","8":"5","9":"NA"},{"1":"68","2":"1977-08-20","3":"68","4":"Help Is On Its Way","5":"Little River Band","6":"73","7":"68","8":"3","9":"NA"},{"1":"68","2":"1977-08-20","3":"69","4":"Jet Airliner","5":"The Steve Miller Band","6":"58","7":"8","8":"17","9":"NA"},{"1":"68","2":"1977-08-20","3":"70","4":"I Believe You","5":"Dorothy Moore","6":"81","7":"70","8":"3","9":"NA"},{"1":"58","2":"1978-02-04","3":"57","4":"Point Of Know Return","5":"Kansas","6":"49","7":"28","8":"13","9":"NA"},{"1":"58","2":"1978-02-04","3":"58","4":"Sweet Music Man","5":"Kenny Rogers","6":"44","7":"44","8":"8","9":"NA"},{"1":"58","2":"1978-02-04","3":"58","4":"Shout It Out Loud","5":"KISS","6":"69","7":"31","8":"13","9":"NA"},{"1":"58","2":"1978-02-04","3":"60","4":"Lady Love","5":"Lou Rawls","6":"71","7":"60","8":"3","9":"NA"},{"1":"58","2":"1978-02-04","3":"61","4":"Take Me To The Kaptin","5":"Prism","6":"65","7":"61","8":"5","9":"NA"},{"1":"18","2":"1978-05-27","3":"17","4":"Movin' Out (Anthony's Song)","5":"Billy Joel","6":"18","7":"17","8":"11","9":"NA"},{"1":"18","2":"1978-05-27","3":"18","4":"It's A Heartache","5":"Bonnie Tyler","6":"20","7":"18","8":"10","9":"NA"},{"1":"18","2":"1978-05-27","3":"18","4":"Baker Street","5":"Gerry Rafferty","6":"26","7":"18","8":"6","9":"NA"},{"1":"18","2":"1978-05-27","3":"20","4":"You Belong To Me","5":"Carly Simon","6":"23","7":"20","8":"7","9":"NA"},{"1":"18","2":"1978-05-27","3":"21","4":"Can't Smile Without You","5":"Barry Manilow","6":"14","7":"3","8":"17","9":"NA"},{"1":"53","2":"1978-11-11","3":"52","4":"Instant Replay","5":"Dan Hartman","6":"62","7":"52","8":"5","9":"NA"},{"1":"53","2":"1978-11-11","3":"53","4":"I'm Every Woman","5":"Chaka Khan","6":"56","7":"53","8":"6","9":"NA"},{"1":"53","2":"1978-11-11","3":"53","4":"Fun Time","5":"Joe Cocker","6":"64","7":"53","8":"4","9":"NA"},{"1":"53","2":"1978-11-11","3":"54","4":"Le Freak","5":"Chic","6":"70","7":"54","8":"3","9":"NA"},{"1":"53","2":"1978-11-11","3":"55","4":"Hot Summer Nights","5":"Walter Egan","6":"61","7":"55","8":"5","9":"NA"},{"1":"15","2":"1978-12-09","3":"14","4":"Alive Again","5":"Chicago","6":"14","7":"14","8":"8","9":"NA"},{"1":"15","2":"1978-12-09","3":"15","4":"Hold The Line","5":"Toto","6":"18","7":"15","8":"10","9":"NA"},{"1":"15","2":"1978-12-09","3":"15","4":"Y.M.C.A.","5":"Village People","6":"15","7":"15","8":"8","9":"NA"},{"1":"15","2":"1978-12-09","3":"16","4":"Straight On","5":"Heart","6":"17","7":"16","8":"12","9":"NA"},{"1":"15","2":"1978-12-09","3":"17","4":"Double Vision","5":"Foreigner","6":"6","7":"2","8":"12","9":"NA"},{"1":"67","2":"1984-02-18","3":"66","4":"All Night Long (All Night)","5":"Lionel Richie","6":"57","7":"1","8":"23","9":"NA"},{"1":"67","2":"1984-02-18","3":"67","4":"Looks That Kill","5":"Motley Crue","6":"77","7":"67","8":"3","9":"NA"},{"1":"67","2":"1984-02-18","3":"67","4":"Remember The Nights","5":"The Motels","6":"NA","7":"67","8":"1","9":"NA"},{"1":"67","2":"1984-02-18","3":"68","4":"Look At That Cadillac","5":"Stray Cats","6":"71","7":"68","8":"4","9":"NA"},{"1":"67","2":"1984-02-18","3":"69","4":"If I'd Been The One","5":"Thirty Eight Special","6":"53","7":"19","8":"15","9":"NA"},{"1":"98","2":"1989-03-11","3":"97","4":"Tears Run Rings","5":"Marc Almond","6":"85","7":"67","8":"8","9":"NA"},{"1":"98","2":"1989-03-11","3":"98","4":"Little Liar","5":"Joan Jett & the Blackhearts","6":"84","7":"19","8":"20","9":"NA"},{"1":"98","2":"1989-03-11","3":"98","4":"Shake For The Sheik","5":"The Escape Club","6":"87","7":"28","8":"14","9":"NA"},{"1":"98","2":"1989-03-11","3":"100","4":"Give Me The Keys (And I'll Drive You Crazy)","5":"Huey Lewis & The News","6":"74","7":"47","8":"8","9":"NA"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="duplicate-rows" class="level2">
+<h2 class="anchored" data-anchor-id="duplicate-rows">Duplicate rows</h2>
+<p>Related to above, I wanted to see how many records are straight duplications of rows. We see those here.</p>
+</section>
+<section id="bb200-dupe-rows" class="level2">
+<h2 class="anchored" data-anchor-id="bb200-dupe-rows">bb200 dupe rows</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>bb200 <span class="sc">|&gt;</span> <span class="fu">get_dupes</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>No variable names specified - using all columns.</code></pre>
+</div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["current_week"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["title"],"name":[3],"type":["chr"],"align":["left"]},{"label":["performer"],"name":[4],"type":["chr"],"align":["left"]},{"label":["last_week"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["peak_pos"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["wks_on_chart"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["wks_at_no1"],"name":[8],"type":["lgl"],"align":["right"]},{"label":["dupe_count"],"name":[9],"type":["int"],"align":["right"]}],"data":[{"1":"1983-06-04","2":"28","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"27","6":"15","7":"57","8":"NA","9":"2"},{"1":"1983-06-04","2":"28","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"27","6":"15","7":"57","8":"NA","9":"2"},{"1":"1983-06-04","2":"28","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"149","6":"15","7":"57","8":"NA","9":"2"},{"1":"1983-06-04","2":"28","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"149","6":"15","7":"57","8":"NA","9":"2"},{"1":"1983-06-04","2":"126","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"27","6":"15","7":"57","8":"NA","9":"2"},{"1":"1983-06-04","2":"126","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"27","6":"15","7":"57","8":"NA","9":"2"},{"1":"1983-06-04","2":"126","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"149","6":"15","7":"57","8":"NA","9":"2"},{"1":"1983-06-04","2":"126","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"149","6":"15","7":"57","8":"NA","9":"2"},{"1":"1983-06-11","2":"35","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"28","6":"15","7":"59","8":"NA","9":"2"},{"1":"1983-06-11","2":"35","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"28","6":"15","7":"59","8":"NA","9":"2"},{"1":"1983-06-11","2":"35","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"126","6":"15","7":"59","8":"NA","9":"2"},{"1":"1983-06-11","2":"35","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"126","6":"15","7":"59","8":"NA","9":"2"},{"1":"1983-06-11","2":"119","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"28","6":"15","7":"59","8":"NA","9":"2"},{"1":"1983-06-11","2":"119","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"28","6":"15","7":"59","8":"NA","9":"2"},{"1":"1983-06-11","2":"119","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"126","6":"15","7":"59","8":"NA","9":"2"},{"1":"1983-06-11","2":"119","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"126","6":"15","7":"59","8":"NA","9":"2"},{"1":"1983-06-18","2":"34","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"35","6":"15","7":"61","8":"NA","9":"2"},{"1":"1983-06-18","2":"34","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"35","6":"15","7":"61","8":"NA","9":"2"},{"1":"1983-06-18","2":"34","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"119","6":"15","7":"61","8":"NA","9":"2"},{"1":"1983-06-18","2":"34","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"119","6":"15","7":"61","8":"NA","9":"2"},{"1":"1983-06-18","2":"117","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"35","6":"15","7":"61","8":"NA","9":"2"},{"1":"1983-06-18","2":"117","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"35","6":"15","7":"61","8":"NA","9":"2"},{"1":"1983-06-18","2":"117","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"119","6":"15","7":"61","8":"NA","9":"2"},{"1":"1983-06-18","2":"117","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"119","6":"15","7":"61","8":"NA","9":"2"},{"1":"1983-06-25","2":"33","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"34","6":"15","7":"63","8":"NA","9":"2"},{"1":"1983-06-25","2":"33","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"34","6":"15","7":"63","8":"NA","9":"2"},{"1":"1983-06-25","2":"33","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"117","6":"15","7":"63","8":"NA","9":"2"},{"1":"1983-06-25","2":"33","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"117","6":"15","7":"63","8":"NA","9":"2"},{"1":"1983-06-25","2":"167","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"34","6":"15","7":"63","8":"NA","9":"2"},{"1":"1983-06-25","2":"167","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"34","6":"15","7":"63","8":"NA","9":"2"},{"1":"1983-06-25","2":"167","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"117","6":"15","7":"63","8":"NA","9":"2"},{"1":"1983-06-25","2":"167","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"117","6":"15","7":"63","8":"NA","9":"2"},{"1":"1983-07-02","2":"46","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"33","6":"15","7":"65","8":"NA","9":"2"},{"1":"1983-07-02","2":"46","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"33","6":"15","7":"65","8":"NA","9":"2"},{"1":"1983-07-02","2":"46","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"167","6":"15","7":"65","8":"NA","9":"2"},{"1":"1983-07-02","2":"46","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"167","6":"15","7":"65","8":"NA","9":"2"},{"1":"1983-07-02","2":"181","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"33","6":"15","7":"65","8":"NA","9":"2"},{"1":"1983-07-02","2":"181","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"33","6":"15","7":"65","8":"NA","9":"2"},{"1":"1983-07-02","2":"181","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"167","6":"15","7":"65","8":"NA","9":"2"},{"1":"1983-07-02","2":"181","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"167","6":"15","7":"65","8":"NA","9":"2"},{"1":"1983-07-09","2":"52","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"46","6":"15","7":"66","8":"NA","9":"2"},{"1":"1983-07-09","2":"52","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"46","6":"15","7":"66","8":"NA","9":"2"},{"1":"1983-07-09","2":"52","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"181","6":"15","7":"66","8":"NA","9":"2"},{"1":"1983-07-09","2":"52","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"181","6":"15","7":"66","8":"NA","9":"2"},{"1":"1983-07-16","2":"57","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"52","6":"15","7":"67","8":"NA","9":"2"},{"1":"1983-07-16","2":"57","3":"Jane Fonda's Workout Record","4":"Jane Fonda","5":"52","6":"15","7":"67","8":"NA","9":"2"},{"1":"1984-08-25","2":"62","3":"Touch","4":"Eurythmics","5":"62","6":"7","7":"33","8":"NA","9":"2"},{"1":"1984-08-25","2":"62","3":"Touch","4":"Eurythmics","5":"62","6":"7","7":"33","8":"NA","9":"2"},{"1":"1984-08-25","2":"62","3":"Touch","4":"Eurythmics","5":"118","6":"7","7":"33","8":"NA","9":"2"},{"1":"1984-08-25","2":"62","3":"Touch","4":"Eurythmics","5":"118","6":"7","7":"33","8":"NA","9":"2"},{"1":"1984-08-25","2":"120","3":"Touch","4":"Eurythmics","5":"62","6":"7","7":"33","8":"NA","9":"2"},{"1":"1984-08-25","2":"120","3":"Touch","4":"Eurythmics","5":"62","6":"7","7":"33","8":"NA","9":"2"},{"1":"1984-08-25","2":"120","3":"Touch","4":"Eurythmics","5":"118","6":"7","7":"33","8":"NA","9":"2"},{"1":"1984-08-25","2":"120","3":"Touch","4":"Eurythmics","5":"118","6":"7","7":"33","8":"NA","9":"2"},{"1":"1984-09-01","2":"75","3":"Touch","4":"Eurythmics","5":"62","6":"7","7":"35","8":"NA","9":"2"},{"1":"1984-09-01","2":"75","3":"Touch","4":"Eurythmics","5":"62","6":"7","7":"35","8":"NA","9":"2"},{"1":"1984-09-01","2":"75","3":"Touch","4":"Eurythmics","5":"120","6":"7","7":"35","8":"NA","9":"2"},{"1":"1984-09-01","2":"75","3":"Touch","4":"Eurythmics","5":"120","6":"7","7":"35","8":"NA","9":"2"},{"1":"1984-09-01","2":"117","3":"Touch","4":"Eurythmics","5":"62","6":"7","7":"35","8":"NA","9":"2"},{"1":"1984-09-01","2":"117","3":"Touch","4":"Eurythmics","5":"62","6":"7","7":"35","8":"NA","9":"2"},{"1":"1984-09-01","2":"117","3":"Touch","4":"Eurythmics","5":"120","6":"7","7":"35","8":"NA","9":"2"},{"1":"1984-09-01","2":"117","3":"Touch","4":"Eurythmics","5":"120","6":"7","7":"35","8":"NA","9":"2"},{"1":"1984-09-08","2":"74","3":"Touch","4":"Eurythmics","5":"75","6":"7","7":"37","8":"NA","9":"2"},{"1":"1984-09-08","2":"74","3":"Touch","4":"Eurythmics","5":"75","6":"7","7":"37","8":"NA","9":"2"},{"1":"1984-09-08","2":"74","3":"Touch","4":"Eurythmics","5":"117","6":"7","7":"37","8":"NA","9":"2"},{"1":"1984-09-08","2":"74","3":"Touch","4":"Eurythmics","5":"117","6":"7","7":"37","8":"NA","9":"2"},{"1":"1984-09-08","2":"115","3":"Touch","4":"Eurythmics","5":"75","6":"7","7":"37","8":"NA","9":"2"},{"1":"1984-09-08","2":"115","3":"Touch","4":"Eurythmics","5":"75","6":"7","7":"37","8":"NA","9":"2"},{"1":"1984-09-08","2":"115","3":"Touch","4":"Eurythmics","5":"117","6":"7","7":"37","8":"NA","9":"2"},{"1":"1984-09-08","2":"115","3":"Touch","4":"Eurythmics","5":"117","6":"7","7":"37","8":"NA","9":"2"},{"1":"1984-09-15","2":"75","3":"Touch","4":"Eurythmics","5":"74","6":"7","7":"39","8":"NA","9":"2"},{"1":"1984-09-15","2":"75","3":"Touch","4":"Eurythmics","5":"74","6":"7","7":"39","8":"NA","9":"2"},{"1":"1984-09-15","2":"75","3":"Touch","4":"Eurythmics","5":"115","6":"7","7":"39","8":"NA","9":"2"},{"1":"1984-09-15","2":"75","3":"Touch","4":"Eurythmics","5":"115","6":"7","7":"39","8":"NA","9":"2"},{"1":"1984-09-15","2":"152","3":"Touch","4":"Eurythmics","5":"74","6":"7","7":"39","8":"NA","9":"2"},{"1":"1984-09-15","2":"152","3":"Touch","4":"Eurythmics","5":"74","6":"7","7":"39","8":"NA","9":"2"},{"1":"1984-09-15","2":"152","3":"Touch","4":"Eurythmics","5":"115","6":"7","7":"39","8":"NA","9":"2"},{"1":"1984-09-15","2":"152","3":"Touch","4":"Eurythmics","5":"115","6":"7","7":"39","8":"NA","9":"2"},{"1":"1984-09-22","2":"85","3":"Touch","4":"Eurythmics","5":"75","6":"7","7":"40","8":"NA","9":"2"},{"1":"1984-09-22","2":"85","3":"Touch","4":"Eurythmics","5":"75","6":"7","7":"40","8":"NA","9":"2"},{"1":"1984-09-22","2":"85","3":"Touch","4":"Eurythmics","5":"152","6":"7","7":"40","8":"NA","9":"2"},{"1":"1984-09-22","2":"85","3":"Touch","4":"Eurythmics","5":"152","6":"7","7":"40","8":"NA","9":"2"},{"1":"1984-09-29","2":"106","3":"Touch","4":"Eurythmics","5":"85","6":"7","7":"41","8":"NA","9":"2"},{"1":"1984-09-29","2":"106","3":"Touch","4":"Eurythmics","5":"85","6":"7","7":"41","8":"NA","9":"2"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<section id="hot100-dupe-rows" class="level3">
+<h3 class="anchored" data-anchor-id="hot100-dupe-rows">hot100 dupe rows</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>hot100 <span class="sc">|&gt;</span> <span class="fu">get_dupes</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>No variable names specified - using all columns.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>No duplicate combinations found of: chart_week, current_week, title, performer, last_week, peak_pos, wks_on_chart, wks_at_no1</code></pre>
+</div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["chart_week"],"name":[1],"type":["date"],"align":["right"]},{"label":["current_week"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["title"],"name":[3],"type":["chr"],"align":["left"]},{"label":["performer"],"name":[4],"type":["chr"],"align":["left"]},{"label":["last_week"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["peak_pos"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["wks_on_chart"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["wks_at_no1"],"name":[8],"type":["lgl"],"align":["right"]},{"label":["dupe_count"],"name":[9],"type":["int"],"align":["right"]}],"data":[],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 
 
+</section>
 </section>
 </section>
 
@@ -473,7 +628,8 @@ dbl (4): THIS WEEK, LAST WEEK, PEAK POS., WKS ON CHART
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -482,8 +638,69 @@ dbl (4): THIS WEEK, LAST WEEK, PEAK POS., WKS ON CHART
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -497,6 +714,7 @@ dbl (4): THIS WEEK, LAST WEEK, PEAK POS., WKS ON CHART
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -659,44 +877,54 @@ dbl (4): THIS WEEK, LAST WEEK, PEAK POS., WKS ON CHART
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -794,6 +1022,9 @@ dbl (4): THIS WEEK, LAST WEEK, PEAK POS., WKS ON CHART
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

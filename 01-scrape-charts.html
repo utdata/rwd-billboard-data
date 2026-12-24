@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -73,14 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6e268169e3b58a97b39eb04411ed87c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-152318a9d216bd11e0edffe94ae5ead5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -115,17 +116,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-scrape-charts.html">Scrape charts</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-scrape-charts.html">Scrape charts</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -136,7 +137,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Billboard Data</a> 
@@ -185,7 +186,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -193,8 +194,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#goals" id="toc-goals" class="nav-link" data-scroll-target="#goals">Goals</a></li>
   <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
-  <li><a href="#set-up-the-list-of-charts" id="toc-set-up-the-list-of-charts" class="nav-link" data-scroll-target="#set-up-the-list-of-charts">Set up the list of charts</a></li>
-  <li><a href="#date-options" id="toc-date-options" class="nav-link" data-scroll-target="#date-options">Date options</a></li>
+  <li><a href="#set-up-variables" id="toc-set-up-variables" class="nav-link" data-scroll-target="#set-up-variables">Set up variables</a></li>
   <li><a href="#scrape-a-single-file" id="toc-scrape-a-single-file" class="nav-link" data-scroll-target="#scrape-a-single-file">Scrape a single file</a>
   <ul class="collapse">
   <li><a href="#process-first-row" id="toc-process-first-row" class="nav-link" data-scroll-target="#process-first-row">Process first row</a></li>
@@ -207,7 +207,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
@@ -221,10 +221,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Charts I’m using this on are <a href="https://www.billboard.com/charts/hot-100/">Billboard Hot 100</a> and <a href="https://www.billboard.com/charts/billboard-200/">Billboard 200</a>.</p>
 <p>A compilation of the resulting files are handled in a different script.</p>
 <blockquote class="blockquote">
-<p>This same concept is used with the Github Action version that scrapes only the current chart: <code>action_scrape_charts.R</code>.</p>
-</blockquote>
-<blockquote class="blockquote">
-<p>The “write_rds” step is commented out so files are not overwritten unless purposely changes.</p>
+<p>This same concept is used with the Github Action version that scrapes only the current chart: <code>action_scrape_charts.R</code>. There are some differences here to allow for testing and the like.</p>
 </blockquote>
 <div class="callout callout-style-simple callout-none no-icon">
 <div class="callout-body d-flex">
@@ -232,7 +229,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>This could process be more efficient. I wish I had one scraper function using if/else to deal with the extra variable in the first row. I don’t like repeating that cleaning code.</p>
+<p>This could process be more efficient. I wish I had one scraper function using if/else to deal with the extra variable in the first row. I don’t like repeating that cleaning code. I guess I could split into different functions.</p>
 </div>
 </div>
 </div>
@@ -242,123 +239,143 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rvest)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="set-up-the-list-of-charts" class="level2">
-<h2 class="anchored" data-anchor-id="set-up-the-list-of-charts">Set up the list of charts</h2>
-<p>This comes from the url of the chart, like “hot-100” from <code>https://www.billboard.com/charts/hot-100/</code>.</p>
+<section id="set-up-variables" class="level2">
+<h2 class="anchored" data-anchor-id="set-up-variables">Set up variables</h2>
+<p>We have to set up a few things to manage each chart and for testing.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>charts_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"hot-100"</span>, <span class="st">"billboard-200"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="date-options" class="level2">
-<h2 class="anchored" data-anchor-id="date-options">Date options</h2>
-<p>I set up some flags to get a specific date or the current date. I won’t need this with the final Github Action</p>
-<ul>
-<li><code>F</code> pulls the current chart</li>
-<li><del><code>T</code> pulls the chart that is noted in the <code>edition_request</code> object</del> This won’t work anymore because old charts are behind a paywall.</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>edition_request <span class="ot">&lt;-</span> <span class="st">"2026-09-19"</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>edition_flag <span class="ot">&lt;-</span> F</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># lists chart sizes available to check for incomplete charts</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>chart_sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"hot-100"</span> <span class="ot">=</span> <span class="dv">100</span>L, <span class="st">"billboard-200"</span> <span class="ot">=</span> <span class="dv">200</span>L)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="do">## The rest of these are for testing ##</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># If test_flag is T then writes go to a testing directory</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>test_flag <span class="ot">&lt;-</span> F</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># set if you want a specific date of a chart instead of current</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>edition_flag <span class="ot">&lt;-</span> F</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># set the date of the chart you want</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>edition_request <span class="ot">&lt;-</span> <span class="st">"1960-03-14"</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># set a specific chart for testing</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># charts are hot-100 or billboard-200</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>chart <span class="ot">&lt;-</span> <span class="st">"hot-100"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="scrape-a-single-file" class="level2">
 <h2 class="anchored" data-anchor-id="scrape-a-single-file">Scrape a single file</h2>
 <p>Here I work out how to scrape the Hot 100 table.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>main_url <span class="ot">&lt;-</span> <span class="st">"https://www.billboard.com/charts/hot-100/"</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># get initial scrape</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>scrape_first <span class="ot">&lt;-</span> <span class="fu">read_html</span>(main_url)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># pull date from scrape</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>chart_date <span class="ot">&lt;-</span> scrape_first <span class="sc">|&gt;</span> </span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_element</span>(<span class="st">"div#chart-date-picker"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_attr</span>(<span class="st">"data-date"</span>)</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co"># pull year from scrape</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>chart_year <span class="ot">&lt;-</span> <span class="fu">year</span>(chart_date)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># process results into a tibble</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>scrape_tibble <span class="ot">&lt;-</span> scrape_first <span class="sc">|&gt;</span> </span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">"ul.o-chart-results-list-row"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_text2</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>chart_size <span class="ot">&lt;-</span> chart_sizes[[chart]]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Sets edition flag</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>edition_current <span class="ot">&lt;-</span> <span class="st">""</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (edition_flag <span class="sc">==</span> T) edition_page <span class="ot">&lt;-</span> edition_request <span class="cf">else</span> edition_page <span class="ot">&lt;-</span> edition_current</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># make the url</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>scrape_url <span class="ot">&lt;-</span> <span class="fu">paste</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://www.billboard.com/charts/"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  chart,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"/"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  edition_page,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">sep =</span> <span class="st">""</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># get initial scrape</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>scrape_first <span class="ot">&lt;-</span> <span class="fu">read_html</span>(scrape_url)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># pull date from scrape</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>chart_date <span class="ot">&lt;-</span> scrape_first <span class="sc">|&gt;</span> </span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_element</span>(<span class="st">"div#chart-date-picker"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_attr</span>(<span class="st">"data-date"</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co"># pull year from scrape</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>chart_year <span class="ot">&lt;-</span> <span class="fu">year</span>(chart_date)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co"># process results into a tibble</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>scrape_tibble <span class="ot">&lt;-</span> scrape_first <span class="sc">|&gt;</span> </span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">"ul.o-chart-results-list-row"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_text2</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Each line has some extra columns repeated … LW, PEAK, WEEKS ON CHART. On the first line for the number 1 song, there is also WEEKS AT NO. 1. This was added the chart week of Sept.&nbsp;19th when the top song tied for the longest. I’m not sure if it will remain a part of the chart, but I’ve had to make changes to deal with it.</p>
 <section id="process-first-row" class="level3">
 <h3 class="anchored" data-anchor-id="process-first-row">Process first row</h3>
 <p>Here we grab the first row and extract just the first seven “fields” so I remove the duplicated variables. Doing this one separately from the other 99 allows me to keep the “weeks at No.&nbsp;1” variable.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>scrape_toprow <span class="ot">&lt;-</span> scrape_tibble <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(value, <span class="st">" NEW</span><span class="sc">\n</span><span class="st">NEW|LW</span><span class="sc">\n</span><span class="st">|PEAK</span><span class="sc">\n</span><span class="st">|WEEKS ON CHART</span><span class="sc">\n</span><span class="st">|WEEKS AT NO. 1</span><span class="sc">\n</span><span class="st">|WEEKS</span><span class="sc">\n</span><span class="st">"</span>),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(data_cleaned, <span class="st">" RE- ENTRY</span><span class="sc">\n</span><span class="st">|RE- ENTRY|RE-ENTRY"</span>),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_extract</span>(data_cleaned, <span class="st">"^((?:[^</span><span class="sc">\n</span><span class="st">]*</span><span class="sc">\n</span><span class="st">){6}[^</span><span class="sc">\n</span><span class="st">]*)"</span>) <span class="co"># sevens</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(data_cleaned, value) <span class="sc">|&gt;</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate</span>(</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> data_cleaned,</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>,</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">into =</span> <span class="fu">c</span>(</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"current_week"</span>,</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"title"</span>,</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"performer"</span>,</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>      <span class="st">"last_week"</span>,</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>      <span class="st">"peak_pos"</span>,</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>      <span class="st">"wks_at_no1"</span>,</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>      <span class="st">"wks_on_chart"</span></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>value) <span class="sc">|&gt;</span></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">chart_week =</span> chart_date, <span class="at">.before =</span> current_week)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>scrape_toprow <span class="ot">&lt;-</span> scrape_tibble <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(value, <span class="st">" NEW</span><span class="sc">\n</span><span class="st">NEW|LW</span><span class="sc">\n</span><span class="st">|PEAK</span><span class="sc">\n</span><span class="st">|WEEKS ON CHART</span><span class="sc">\n</span><span class="st">|WEEKS AT NO. 1</span><span class="sc">\n</span><span class="st">|WEEKS</span><span class="sc">\n</span><span class="st">"</span>),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(data_cleaned, <span class="st">" RE- ENTRY</span><span class="sc">\n</span><span class="st">|RE- ENTRY|RE-ENTRY"</span>),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_extract</span>(data_cleaned, <span class="st">"^((?:[^</span><span class="sc">\n</span><span class="st">]*</span><span class="sc">\n</span><span class="st">){6}[^</span><span class="sc">\n</span><span class="st">]*)"</span>) <span class="co"># sevens</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(data_cleaned, value) <span class="sc">|&gt;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate</span>(</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> data_cleaned,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">into =</span> <span class="fu">c</span>(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"current_week"</span>,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"title"</span>,</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"performer"</span>,</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>      <span class="st">"last_week"</span>,</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>      <span class="st">"peak_pos"</span>,</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>      <span class="st">"wks_at_no1"</span>,</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>      <span class="st">"wks_on_chart"</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>value) <span class="sc">|&gt;</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">chart_week =</span> chart_date, <span class="at">.before =</span> current_week)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="process-other-rows" class="level3">
 <h3 class="anchored" data-anchor-id="process-other-rows">Process other rows</h3>
-<p>Here we process the other 99 rows as a 6-column table.</p>
+<p>Here we process the other 99 rows as a 6-column table. Former chart-toppers can still show a weeks-at-No.&nbsp;1 value, so remove its label and value before extracting weeks on chart.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>scrape_rest <span class="ot">&lt;-</span> scrape_tibble <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">100</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(value, <span class="st">" NEW</span><span class="sc">\n</span><span class="st">NEW|LW</span><span class="sc">\n</span><span class="st">|PEAK</span><span class="sc">\n</span><span class="st">|WEEKS ON CHART</span><span class="sc">\n</span><span class="st">|WEEKS AT NO. 1</span><span class="sc">\n</span><span class="st">|WEEKS</span><span class="sc">\n</span><span class="st">"</span>),</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(data_cleaned, <span class="st">" RE- ENTRY</span><span class="sc">\n</span><span class="st">|RE- ENTRY|RE-ENTRY"</span>),</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_extract</span>(data_cleaned, <span class="st">"^((?:[^</span><span class="sc">\n</span><span class="st">]*</span><span class="sc">\n</span><span class="st">){5}[^</span><span class="sc">\n</span><span class="st">]*)"</span>) <span class="co"># sevens</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(data_cleaned, value) <span class="sc">|&gt;</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate</span>(</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> data_cleaned,</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>,</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">into =</span> <span class="fu">c</span>(</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"current_week"</span>,</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"title"</span>,</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"performer"</span>,</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>      <span class="st">"last_week"</span>,</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>      <span class="st">"peak_pos"</span>,</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>      <span class="co"># "wks_at_no1",</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>      <span class="st">"wks_on_chart"</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>value) <span class="sc">|&gt;</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">chart_week =</span> chart_date, <span class="at">.before =</span> current_week)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>scrape_rest <span class="ot">&lt;-</span> scrape_tibble <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">2</span><span class="sc">:</span>chart_size) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(value, <span class="st">"WEEKS AT NO</span><span class="sc">\\</span><span class="st">. 1</span><span class="sc">\n</span><span class="st">[0-9-]+</span><span class="sc">\n</span><span class="st">"</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(data_cleaned, <span class="st">" NEW</span><span class="sc">\n</span><span class="st">NEW|LW</span><span class="sc">\n</span><span class="st">|PEAK</span><span class="sc">\n</span><span class="st">|WEEKS ON CHART</span><span class="sc">\n</span><span class="st">|WEEKS</span><span class="sc">\n</span><span class="st">"</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(data_cleaned, <span class="st">" RE- ENTRY</span><span class="sc">\n</span><span class="st">|RE- ENTRY|RE-ENTRY"</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_cleaned =</span> <span class="fu">str_extract</span>(data_cleaned, <span class="st">"^((?:[^</span><span class="sc">\n</span><span class="st">]*</span><span class="sc">\n</span><span class="st">){5}[^</span><span class="sc">\n</span><span class="st">]*)"</span>) <span class="co"># sevens</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(data_cleaned, value) <span class="sc">|&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate</span>(</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> data_cleaned,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">into =</span> <span class="fu">c</span>(</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"current_week"</span>,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"title"</span>,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>      <span class="st">"performer"</span>,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>      <span class="st">"last_week"</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>      <span class="st">"peak_pos"</span>,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>      <span class="co"># "wks_at_no1",</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>      <span class="st">"wks_on_chart"</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>value) <span class="sc">|&gt;</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">chart_week =</span> chart_date, <span class="at">.before =</span> current_week)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="bind-them-together" class="level3">
 <h3 class="anchored" data-anchor-id="bind-them-together">Bind them together</h3>
-<p>Now we put those two together to for a single 100-row table.</p>
+<p>Now we put those two together to for a single table.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>scrape_clean <span class="ot">&lt;-</span> scrape_toprow <span class="sc">|&gt;</span> </span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(scrape_rest)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>scrape_clean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>scrape_clean <span class="ot">&lt;-</span> scrape_toprow <span class="sc">|&gt;</span> </span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(scrape_rest)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># this checks charts size and stops if it is short</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># this can break earlier charts that don't have perfect rank sequences, and there are many</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># if (!identical(scrape_clean$current_week, as.character(seq_len(chart_size)))) {</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#   stop(sprintf("Incomplete %s chart for %s: expected ranks 1 to %d", chart, chart_date, chart_size))</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># }</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>scrape_clean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["chart_week"],"name":[1],"type":["chr"],"align":["left"]},{"label":["current_week"],"name":[2],"type":["chr"],"align":["left"]},{"label":["title"],"name":[3],"type":["chr"],"align":["left"]},{"label":["performer"],"name":[4],"type":["chr"],"align":["left"]},{"label":["last_week"],"name":[5],"type":["chr"],"align":["left"]},{"label":["peak_pos"],"name":[6],"type":["chr"],"align":["left"]},{"label":["wks_at_no1"],"name":[7],"type":["chr"],"align":["left"]},{"label":["wks_on_chart"],"name":[8],"type":["chr"],"align":["left"]}],"data":[{"1":"2026-09-26","2":"1","3":"Choosin' Texas","4":"Ella Langley","5":"1","6":"1","7":"23","8":"48"},{"1":"2026-09-26","2":"2","3":"Boston","4":"Stella Lefty","5":"2","6":"2","7":"NA","8":"24"},{"1":"2026-09-26","2":"3","3":"Been By Now","4":"Morgan Wallen","5":"4","6":"2","7":"NA","8":"8"},{"1":"2026-09-26","2":"4","3":"Hate That I Made You Love Me","4":"Ariana Grande","5":"5","6":"1","7":"NA","8":"16"},{"1":"2026-09-26","2":"5","3":"Dracula","4":"Tame Impala & JENNIE","5":"6","6":"5","7":"NA","8":"51"},{"1":"2026-09-26","2":"6","3":"I Knew It, I Knew You","4":"Taylor Swift","5":"3","6":"1","7":"NA","8":"15"},{"1":"2026-09-26","2":"7","3":"BbY WOW","4":"Karol G With Judeline & rusowsky","5":"10","6":"7","7":"NA","8":"6"},{"1":"2026-09-26","2":"8","3":"So Easy (To Fall In Love)","4":"Olivia Dean","5":"7","6":"5","7":"NA","8":"51"},{"1":"2026-09-26","2":"9","3":"Man I Need","4":"Olivia Dean","5":"8","6":"2","7":"NA","8":"56"},{"1":"2026-09-26","2":"10","3":"Be Her","4":"Ella Langley","5":"9","6":"2","7":"NA","8":"31"},{"1":"2026-09-26","2":"11","3":"Risk It All","4":"Bruno Mars","5":"11","6":"4","7":"NA","8":"29"},{"1":"2026-09-26","2":"12","3":"Stupid Song","4":"Olivia Rodrigo","5":"12","6":"3","7":"NA","8":"14"},{"1":"2026-09-26","2":"13","3":"I Just Might","4":"Bruno Mars","5":"15","6":"1","7":"NA","8":"36"},{"1":"2026-09-26","2":"14","3":"Midnight Sun","4":"Zara Larsson","5":"13","6":"13","7":"NA","8":"35"},{"1":"2026-09-26","2":"15","3":"I Can't Love You Anymore","4":"Ella Langley & Morgan Wallen","5":"14","6":"4","7":"NA","8":"21"},{"1":"2026-09-26","2":"16","3":"Drop Dead","4":"Olivia Rodrigo","5":"16","6":"1","7":"NA","8":"22"},{"1":"2026-09-26","2":"17","3":"Be By You","4":"Luke Combs","5":"17","6":"12","7":"NA","8":"31"},{"1":"2026-09-26","2":"18","3":"Janice STFU","4":"Drake","5":"18","6":"1","7":"NA","8":"18"},{"1":"2026-09-26","2":"19","3":"Babydoll","4":"Dominic Fike","5":"20","6":"16","7":"NA","8":"32"},{"1":"2026-09-26","2":"20","3":"Earrings","4":"Malcolm Todd","5":"19","6":"19","7":"NA","8":"29"},{"1":"2026-09-26","2":"21","3":"Dead Fresh","4":"Lil Baby","5":"21","6":"18","7":"NA","8":"9"},{"1":"2026-09-26","2":"22","3":"Nicole Kidman","4":"ADELA","5":"45","6":"22","7":"NA","8":"2"},{"1":"2026-09-26","2":"23","3":"Loser","4":"Tame Impala","5":"22","6":"18","7":"NA","8":"8"},{"1":"2026-09-26","2":"24","3":"Loving Life Again","4":"Ella Langley","5":"24","6":"21","7":"NA","8":"26"},{"1":"2026-09-26","2":"25","3":"Jaded","4":"Koe Wetzel & Ella Langley","5":"23","6":"19","7":"NA","8":"6"},{"1":"2026-09-26","2":"26","3":"So Good","4":"Jhene Aiko Featuring Kendrick Lamar","5":"-","6":"26","7":"NA","8":"1"},{"1":"2026-09-26","2":"27","3":"The Cure","4":"Olivia Rodrigo","5":"25","6":"5","7":"NA","8":"17"},{"1":"2026-09-26","2":"28","3":"Animal","4":"KATSEYE","5":"27","6":"24","7":"NA","8":"8"},{"1":"2026-09-26","2":"29","3":"What You Need","4":"Tems","5":"32","6":"29","7":"NA","8":"26"},{"1":"2026-09-26","2":"30","3":"Ain't In LA","4":"ADELA","5":"30","6":"30","7":"NA","8":"7"},{"1":"2026-09-26","2":"31","3":"Oh Yeah?","4":"Steve Lacy","5":"26","6":"19","7":"NA","8":"7"},{"1":"2026-09-26","2":"32","3":"Dai Dai (FIFA World Cup Official Song 2026)","4":"Shakira X Burna Boy","5":"29","6":"17","7":"NA","8":"14"},{"1":"2026-09-26","2":"33","3":"Orbiter","4":"Noah Kahan","5":"39","6":"33","7":"NA","8":"21"},{"1":"2026-09-26","2":"34","3":"Spend Dat","4":"Yung Miami","5":"28","6":"17","7":"NA","8":"17"},{"1":"2026-09-26","2":"35","3":"Cinderella","4":"Mac Miller Featuring Ty Dolla $ign","5":"34","6":"25","7":"NA","8":"19"},{"1":"2026-09-26","2":"36","3":"Take Me Back (Leave Me There)","4":"Cody Johnson","5":"33","6":"33","7":"NA","8":"5"},{"1":"2026-09-26","2":"37","3":"Morning Dew (Donk)","4":"Beyonce","5":"31","6":"26","7":"NA","8":"11"},{"1":"2026-09-26","2":"38","3":"Mr. Know It All","4":"Teddy Swims","5":"38","6":"38","7":"NA","8":"22"},{"1":"2026-09-26","2":"39","3":"Rethink Some Things","4":"Luke Combs","5":"40","6":"39","7":"NA","8":"25"},{"1":"2026-09-26","2":"40","3":"Shabang","4":"Drake","5":"36","6":"4","7":"NA","8":"18"},{"1":"2026-09-26","2":"41","3":"He Belongs","4":"Jhene Aiko","5":"-","6":"41","7":"NA","8":"1"},{"1":"2026-09-26","2":"42","3":"Ghost","4":"Jhene Aiko","5":"-","6":"42","7":"NA","8":"1"},{"1":"2026-09-26","2":"43","3":"AH HA","4":"Cardi B","5":"41","6":"25","7":"NA","8":"7"},{"1":"2026-09-26","2":"44","3":"Self Aware","4":"Temper City","5":"43","6":"35","7":"NA","8":"23"},{"1":"2026-09-26","2":"45","3":"Bloodstream","4":"Alyssa Grace","5":"46","6":"45","7":"NA","8":"11"},{"1":"2026-09-26","2":"46","3":"Petal","4":"Ariana Grande","5":"37","6":"4","7":"NA","8":"7"},{"1":"2026-09-26","2":"47","3":"Freakin' Out","4":"Dexter And The Moonrocks","5":"47","6":"33","7":"NA","8":"26"},{"1":"2026-09-26","2":"48","3":"Phone, Keys, Wallet","4":"Lainey Wilson & John Mayer","5":"49","6":"48","7":"NA","8":"15"},{"1":"2026-09-26","2":"49","3":"Cowgirl","4":"Shaboozey","5":"42","6":"42","7":"NA","8":"11"},{"1":"2026-09-26","2":"50","3":"Something To Lose","4":"Stella Lefty Featuring Vincent Mason","5":"48","6":"40","7":"NA","8":"16"},{"1":"2026-09-26","2":"51","3":"Rein Me In","4":"Sam Fender & Olivia Dean","5":"51","6":"45","7":"NA","8":"26"},{"1":"2026-09-26","2":"52","3":"Hit The Wall","4":"Gracie Abrams","5":"50","6":"26","7":"NA","8":"18"},{"1":"2026-09-26","2":"53","3":"WTF GOIN","4":"Belly Gang Kushington & 21 Savage","5":"56","6":"53","7":"NA","8":"4"},{"1":"2026-09-26","2":"54","3":"Ceiling","4":"Jhene Aiko","5":"-","6":"54","7":"NA","8":"1"},{"1":"2026-09-26","2":"55","3":"My Body Isn't Ready","4":"sombr","5":"54","6":"30","7":"NA","8":"12"},{"1":"2026-09-26","2":"56","3":"Carry On","4":"Kenny Chesney","5":"53","6":"53","7":"NA","8":"13"},{"1":"2026-09-26","2":"57","3":"Great Expectation","4":"Sienna Spiro","5":"52","6":"52","7":"NA","8":"11"},{"1":"2026-09-26","2":"58","3":"Think As You Drunk","4":"Riley Green","5":"58","6":"58","7":"NA","8":"12"},{"1":"2026-09-26","2":"59","3":"Love Bomb","4":"Jhene Aiko & Ab-Soul","5":"-","6":"59","7":"NA","8":"1"},{"1":"2026-09-26","2":"60","3":"Noble","4":"F3miii","5":"61","6":"51","7":"NA","8":"19"},{"1":"2026-09-26","2":"61","3":"Mexico Honey","4":"Kacey Musgraves","5":"55","6":"39","7":"NA","8":"16"},{"1":"2026-09-26","2":"62","3":"Kid Myself","4":"John Morgan","5":"74","6":"62","7":"NA","8":"5"},{"1":"2026-09-26","2":"63","3":"Bass Persuades","4":"Miley","5":"35","6":"35","7":"NA","8":"2"},{"1":"2026-09-26","2":"64","3":"Sue Me","4":"Audrey Hobert","5":"57","6":"57","7":"NA","8":"8"},{"1":"2026-09-26","2":"65","3":"Empty Words","4":"Corey Kent","5":"66","6":"65","7":"NA","8":"14"},{"1":"2026-09-26","2":"66","3":"Chevy Silverado","4":"Bailey Zimmerman","5":"59","6":"41","7":"NA","8":"13"},{"1":"2026-09-26","2":"67","3":"Ghetto Love Story","4":"BabyChiefDoit","5":"62","6":"44","7":"NA","8":"11"},{"1":"2026-09-26","2":"68","3":"Another Drink","4":"Marshmello & Kelsea Ballerini","5":"60","6":"60","7":"NA","8":"7"},{"1":"2026-09-26","2":"69","3":"Nothing Nice To Say","4":"Jhene Aiko","5":"-","6":"69","7":"NA","8":"1"},{"1":"2026-09-26","2":"70","3":"McArthur","4":"HARDY, Eric Church, Morgan Wallen & Tim McGraw","5":"70","6":"31","7":"NA","8":"33"},{"1":"2026-09-26","2":"71","3":"South Of Sanity","4":"Zach Top","5":"77","6":"71","7":"NA","8":"10"},{"1":"2026-09-26","2":"72","3":"Like, Whatever","4":"Jhene Aiko Featuring Tyga","5":"-","6":"72","7":"NA","8":"1"},{"1":"2026-09-26","2":"73","3":"Break","4":"Jhene Aiko","5":"-","6":"73","7":"NA","8":"1"},{"1":"2026-09-26","2":"74","3":"Doors","4":"Noah Kahan","5":"68","6":"9","7":"NA","8":"21"},{"1":"2026-09-26","2":"75","3":"String By","4":"Mack Geiger","5":"71","6":"71","7":"NA","8":"5"},{"1":"2026-09-26","2":"76","3":"All My Exes","4":"Lauren Alaina Featuring Chase Matthew","5":"79","6":"76","7":"NA","8":"4"},{"1":"2026-09-26","2":"77","3":"Maggots For Brains","4":"Olivia Rodrigo","5":"65","6":"12","7":"NA","8":"14"},{"1":"2026-09-26","2":"78","3":"The Feeling","4":"Steve Lacy","5":"73","6":"67","7":"NA","8":"9"},{"1":"2026-09-26","2":"79","3":"Still","4":"Karol G With Bruno Mars","5":"64","6":"41","7":"NA","8":"6"},{"1":"2026-09-26","2":"80","3":"Expectations","4":"Olivia Rodrigo","5":"72","6":"20","7":"NA","8":"14"},{"1":"2026-09-26","2":"81","3":"Honeybee","4":"Olivia Rodrigo","5":"75","6":"9","7":"NA","8":"14"},{"1":"2026-09-26","2":"82","3":"In My Room","4":"Julia Wolf","5":"83","6":"57","7":"NA","8":"20"},{"1":"2026-09-26","2":"83","3":"Painted You Pretty","4":"Hudson Westbrook","5":"80","6":"80","7":"NA","8":"4"},{"1":"2026-09-26","2":"84","3":"Stop The Wedding!","4":"Ashe","5":"95","6":"84","7":"NA","8":"2"},{"1":"2026-09-26","2":"85","3":"Country And She Knows It","4":"Luke Bryan","5":"81","6":"81","7":"NA","8":"2"},{"1":"2026-09-26","2":"86","3":"Hands Up","4":"Jelly Roll","5":"82","6":"82","7":"NA","8":"5"},{"1":"2026-09-26","2":"87","3":"Get To Drinkin'","4":"Zach John King","5":"87","6":"87","7":"NA","8":"2"},{"1":"2026-09-26","2":"88","3":"Ahi","4":"Karol G With Drake","5":"76","6":"44","7":"NA","8":"6"},{"1":"2026-09-26","2":"89","3":"Wild Cat(s)","4":"Jhene Aiko","5":"-","6":"89","7":"NA","8":"1"},{"1":"2026-09-26","2":"90","3":"God I'm Just Grateful","4":"Elevation Worship & Chandler Moore","5":"91","6":"90","7":"NA","8":"2"},{"1":"2026-09-26","2":"91","3":"Hootie Frutti","4":"KATSEYE","5":"67","6":"31","7":"NA","8":"5"},{"1":"2026-09-26","2":"92","3":"onsra","4":"comehelpglo","5":"-","6":"92","7":"NA","8":"1"},{"1":"2026-09-26","2":"93","3":"SaWaDiKa","4":"LISA","5":"69","6":"69","7":"NA","8":"2"},{"1":"2026-09-26","2":"94","3":"Bet On That","4":"Blake Whiten","5":"84","6":"84","7":"NA","8":"4"},{"1":"2026-09-26","2":"95","3":"California Girls","4":"Future","5":"-","6":"23","7":"NA","8":"4"},{"1":"2026-09-26","2":"96","3":"You","4":"Jhene Aiko","5":"-","6":"96","7":"NA","8":"1"},{"1":"2026-09-26","2":"97","3":"Washed","4":"ELEVATION RHYTHM","5":"-","6":"97","7":"NA","8":"1"},{"1":"2026-09-26","2":"98","3":"Say So","4":"Dan + Shay","5":"-","6":"98","7":"NA","8":"2"},{"1":"2026-09-26","2":"99","3":"Some Of Your Love","4":"PARTYNEXTDOOR","5":"78","6":"36","7":"NA","8":"4"},{"1":"2026-09-26","2":"100","3":"What's Wrong With Me","4":"Olivia Rodrigo & Robert Smith","5":"86","6":"17","7":"NA","8":"14"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["chart_week"],"name":[1],"type":["chr"],"align":["left"]},{"label":["current_week"],"name":[2],"type":["chr"],"align":["left"]},{"label":["title"],"name":[3],"type":["chr"],"align":["left"]},{"label":["performer"],"name":[4],"type":["chr"],"align":["left"]},{"label":["last_week"],"name":[5],"type":["chr"],"align":["left"]},{"label":["peak_pos"],"name":[6],"type":["chr"],"align":["left"]},{"label":["wks_at_no1"],"name":[7],"type":["chr"],"align":["left"]},{"label":["wks_on_chart"],"name":[8],"type":["chr"],"align":["left"]}],"data":[{"1":"2026-12-26","2":"1","3":"All I Want For Christmas Is You","4":"Mariah Carey","5":"1","6":"1","7":"25","8":"86"},{"1":"2026-12-26","2":"2","3":"Jingle Bell Rock","4":"Bobby Helms","5":"3","6":"2","7":"NA","8":"74"},{"1":"2026-12-26","2":"3","3":"Last Christmas","4":"Wham!","5":"2","6":"2","7":"NA","8":"60"},{"1":"2026-12-26","2":"4","3":"Rockin' Around The Christmas Tree","4":"Brenda Lee","5":"4","6":"1","7":"NA","8":"77"},{"1":"2026-12-26","2":"5","3":"Santa Tell Me","4":"Ariana Grande","5":"6","6":"5","7":"NA","8":"42"},{"1":"2026-12-26","2":"6","3":"It's The Most Wonderful Time Of The Year","4":"Andy Williams","5":"5","6":"5","7":"NA","8":"58"},{"1":"2026-12-26","2":"7","3":"Underneath The Tree","4":"Kelly Clarkson","5":"7","6":"7","7":"NA","8":"45"},{"1":"2026-12-26","2":"8","3":"Sleigh Ride","4":"The Ronettes","5":"8","6":"8","7":"NA","8":"44"},{"1":"2026-12-26","2":"9","3":"The Christmas Song (Merry Christmas To You)","4":"Nat \"King\" Cole","5":"9","6":"6","7":"NA","8":"61"},{"1":"2026-12-26","2":"10","3":"Feliz Navidad","4":"Jose Feliciano","5":"10","6":"6","7":"NA","8":"48"},{"1":"2026-12-26","2":"11","3":"Let It Snow! Let It Snow! Let It Snow!","4":"Dean Martin","5":"11","6":"7","7":"NA","8":"47"},{"1":"2026-12-26","2":"12","3":"A Holly Jolly Christmas","4":"Burl Ives","5":"12","6":"4","7":"NA","8":"56"},{"1":"2026-12-26","2":"13","3":"Christmas (Baby Please Come Home)","4":"Darlene Love","5":"13","6":"13","7":"NA","8":"37"},{"1":"2026-12-26","2":"14","3":"It's Beginning To Look A Lot Like Christmas","4":"Michael Buble","5":"14","6":"12","7":"NA","8":"36"},{"1":"2026-12-26","2":"15","3":"Run Rudolph Run","4":"Chuck Berry","5":"19","6":"10","7":"NA","8":"35"},{"1":"2026-12-26","2":"16","3":"Jingle Bells","4":"Frank Sinatra With The Orchestra & Chorus Of Gordon Jenkins","5":"16","6":"16","7":"NA","8":"27"},{"1":"2026-12-26","2":"17","3":"White Christmas (1947)","4":"Bing Crosby With Ken Darby Singers & John Scott Trotter & His Orchestra","5":"18","6":"12","7":"NA","8":"48"},{"1":"2026-12-26","2":"18","3":"Deck The Halls","4":"Nat King Cole","5":"17","6":"16","7":"NA","8":"26"},{"1":"2026-12-26","2":"19","3":"Here Comes Santa Claus (Right Down Santa Claus Lane)","4":"Gene Autry","5":"22","6":"19","7":"NA","8":"33"},{"1":"2026-12-26","2":"20","3":"It's Beginning To Look A Lot Like Christmas","4":"Perry Como And The Fontane Sisters With Mitchell Ayres And His Orchestra","5":"20","6":"12","7":"NA","8":"36"},{"1":"2026-12-26","2":"21","3":"Santa Baby","4":"Eartha Kitt With Henri Rene And His Orchestra","5":"23","6":"19","7":"NA","8":"21"},{"1":"2026-12-26","2":"22","3":"Rudolph The Red-Nosed Reindeer","4":"Gene Autry & The Pinafores","5":"24","6":"16","7":"NA","8":"37"},{"1":"2026-12-26","2":"23","3":"Blue Christmas","4":"Elvis Presley","5":"25","6":"18","7":"NA","8":"25"},{"1":"2026-12-26","2":"24","3":"Santa, Can't You Hear Me","4":"Kelly Clarkson & Ariana Grande","5":"28","6":"24","7":"NA","8":"11"},{"1":"2026-12-26","2":"25","3":"Christmastime Is Here","4":"Vince Guaraldi Trio","5":"30","6":"23","7":"NA","8":"14"},{"1":"2026-12-26","2":"26","3":"Please Come Home For Christmas","4":"Eagles","5":"36","6":"18","7":"NA","8":"24"},{"1":"2026-12-26","2":"27","3":"Wonderful Christmastime","4":"Paul McCartney","5":"27","6":"26","7":"NA","8":"23"},{"1":"2026-12-26","2":"28","3":"Mistletoe","4":"Justin Bieber","5":"33","6":"11","7":"NA","8":"21"},{"1":"2026-12-26","2":"29","3":"Happy Xmas (War Is Over)","4":"John & Yoko/The Plastic Ono Band With The Harlem Community Choir","5":"32","6":"29","7":"NA","8":"10"},{"1":"2026-12-26","2":"30","3":"Boston","4":"Stella Lefty","5":"21","6":"2","7":"NA","8":"37"},{"1":"2026-12-26","2":"31","3":"Little Saint Nick","4":"The Beach Boys","5":"43","6":"25","7":"NA","8":"18"},{"1":"2026-12-26","2":"32","3":"Holly Jolly Christmas","4":"Michael Buble","5":"38","6":"32","7":"NA","8":"8"},{"1":"2026-12-26","2":"33","3":"Housewife","4":"Tate McRae","5":"26","6":"2","7":"NA","8":"9"},{"1":"2026-12-26","2":"34","3":"Snowman","4":"Sia","5":"42","6":"34","7":"NA","8":"5"},{"1":"2026-12-26","2":"35","3":"Nicole Kidman","4":"ADELA","5":"31","6":"6","7":"NA","8":"15"},{"1":"2026-12-26","2":"36","3":"This Christmas","4":"Donny Hathaway","5":"50","6":"34","7":"NA","8":"12"},{"1":"2026-12-26","2":"37","3":"Stop The Wedding!","4":"Ashe","5":"34","6":"11","7":"NA","8":"15"},{"1":"2026-12-26","2":"38","3":"You're A Mean One, Mr. Grinch","4":"Thurl Ravenscroft","5":"44","6":"31","7":"NA","8":"20"},{"1":"2026-12-26","2":"39","3":"Flower In A Hurricane","4":"Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard","5":"37","6":"11","7":"NA","8":"9"},{"1":"2026-12-26","2":"40","3":"Winter Wonderland","4":"Darlene Love","5":"49","6":"40","7":"NA","8":"8"},{"1":"2026-12-26","2":"41","3":"Happy Holiday / The Holiday Season","4":"Andy Williams","5":"46","6":"18","7":"NA","8":"26"},{"1":"2026-12-26","2":"42","3":"Stupid Song","4":"Olivia Rodrigo","5":"29","6":"3","7":"NA","8":"27"},{"1":"2026-12-26","2":"43","3":"Merry Christmas","4":"Ed Sheeran & Elton John","5":"47","6":"37","7":"NA","8":"14"},{"1":"2026-12-26","2":"44","3":"BbY WOW","4":"Karol G With Judeline & rusowsky","5":"35","6":"6","7":"NA","8":"19"},{"1":"2026-12-26","2":"45","3":"Like It's Christmas","4":"Jonas Brothers","5":"-","6":"27","7":"NA","8":"15"},{"1":"2026-12-26","2":"46","3":"Baby It's Cold Outside","4":"Dean Martin","5":"-","6":"35","7":"NA","8":"7"},{"1":"2026-12-26","2":"47","3":"You Make It Feel Like Christmas","4":"Gwen Stefani Featuring Blake Shelton","5":"-","6":"46","7":"NA","8":"3"},{"1":"2026-12-26","2":"48","3":"(There's No Place Like) Home For The Holidays (1959)","4":"Perry Como With Mitchell Ayers And His Orchestra","5":"-","6":"22","7":"NA","8":"17"},{"1":"2026-12-26","2":"49","3":"Santa Claus Is Comin' To Town","4":"Jackson 5","5":"-","6":"30","7":"NA","8":"16"},{"1":"2026-12-26","2":"50","3":"Last Thing You Need","4":"Morgan Wallen","5":"39","6":"9","7":"NA","8":"13"},{"1":"2026-12-26","2":"51","3":"Vogue","4":"Don Toliver Featuring Tame Impala & FKA Twigs","5":"15","6":"15","7":"NA","8":"2"},{"1":"2026-12-26","2":"52","3":"Patient Zero","4":"Taylor Swift","5":"41","6":"1","7":"NA","8":"12"},{"1":"2026-12-26","2":"53","3":"Jaded","4":"Koe Wetzel & Ella Langley","5":"48","6":"11","7":"NA","8":"19"},{"1":"2026-12-26","2":"54","3":"Ain't In LA","4":"ADELA","5":"55","6":"24","7":"NA","8":"20"},{"1":"2026-12-26","2":"55","3":"Babydoll","4":"Jamie Miller","5":"52","6":"30","7":"NA","8":"13"},{"1":"2026-12-26","2":"56","3":"Earrings","4":"Malcolm Todd","5":"54","6":"17","7":"NA","8":"42"},{"1":"2026-12-26","2":"57","3":"Expectations","4":"Olivia Rodrigo Featuring Chappell Roan","5":"56","6":"3","7":"NA","8":"27"},{"1":"2026-12-26","2":"58","3":"Be Her","4":"Ella Langley","5":"53","6":"2","7":"NA","8":"44"},{"1":"2026-12-26","2":"59","3":"Take Me Home (4 Christmas)","4":"Olivia Rodrigo","5":"66","6":"32","7":"NA","8":"6"},{"1":"2026-12-26","2":"60","3":"Animal","4":"KATSEYE","5":"72","6":"24","7":"NA","8":"21"},{"1":"2026-12-26","2":"61","3":"Petal","4":"Ariana Grande","5":"69","6":"4","7":"NA","8":"20"},{"1":"2026-12-26","2":"62","3":"Lies","4":"Zach Bryan Featuring Lana Del Rey","5":"67","6":"4","7":"NA","8":"9"},{"1":"2026-12-26","2":"63","3":"Rethink Some Things","4":"Luke Combs","5":"68","6":"29","7":"NA","8":"38"},{"1":"2026-12-26","2":"64","3":"Orbiter","4":"Noah Kahan","5":"62","6":"33","7":"NA","8":"34"},{"1":"2026-12-26","2":"65","3":"MSG","4":"Don Toliver Featuring SZA","5":"40","6":"40","7":"NA","8":"2"},{"1":"2026-12-26","2":"66","3":"Empty Words","4":"Corey Kent","5":"77","6":"43","7":"NA","8":"27"},{"1":"2026-12-26","2":"67","3":"So Good","4":"Jhene Aiko Featuring Kendrick Lamar","5":"80","6":"26","7":"NA","8":"14"},{"1":"2026-12-26","2":"68","3":"Take Me Back (Leave Me There)","4":"Cody Johnson","5":"76","6":"31","7":"NA","8":"18"},{"1":"2026-12-26","2":"69","3":"Great Expectation","4":"Sienna Spiro","5":"79","6":"38","7":"NA","8":"24"},{"1":"2026-12-26","2":"70","3":"Loser","4":"Tame Impala","5":"81","6":"18","7":"NA","8":"21"},{"1":"2026-12-26","2":"71","3":"Cigarette Smoke","4":"Olivia Rodrigo","5":"-","6":"27","7":"NA","8":"14"},{"1":"2026-12-26","2":"72","3":"Painted You Pretty","4":"Hudson Westbrook","5":"84","6":"64","7":"NA","8":"17"},{"1":"2026-12-26","2":"73","3":"Nothing","4":"Steve Lacy","5":"82","6":"52","7":"NA","8":"13"},{"1":"2026-12-26","2":"74","3":"Step Into Christmas","4":"Elton John & CMAT","5":"94","6":"74","7":"NA","8":"3"},{"1":"2026-12-26","2":"75","3":"Coming Up Roses","4":"Harry Styles","5":"83","6":"18","7":"NA","8":"14"},{"1":"2026-12-26","2":"76","3":"Self Aware","4":"Temper City","5":"88","6":"35","7":"NA","8":"36"},{"1":"2026-12-26","2":"77","3":"Miss This Christmas","4":"Olivia Rodrigo","5":"-","6":"77","7":"NA","8":"1"},{"1":"2026-12-26","2":"78","3":"WTF GOIN","4":"Belly Gang Kushington & 21 Savage","5":"86","6":"43","7":"NA","8":"17"},{"1":"2026-12-26","2":"79","3":"Party With The Boys","4":"Don Toliver","5":"57","6":"51","7":"NA","8":"4"},{"1":"2026-12-26","2":"80","3":"Phone, Keys, Wallet","4":"Lainey Wilson & John Mayer","5":"90","6":"43","7":"NA","8":"28"},{"1":"2026-12-26","2":"81","3":"My Only Vice","4":"Justice & The Weeknd","5":"-","6":"81","7":"NA","8":"1"},{"1":"2026-12-26","2":"82","3":"The Christmas Song","4":"Olivia Dean","5":"-","6":"82","7":"NA","8":"2"},{"1":"2026-12-26","2":"83","3":"Brand New Chanel$","4":"Slayyyter","5":"95","6":"83","7":"NA","8":"4"},{"1":"2026-12-26","2":"84","3":"Something To Lose","4":"Stella Lefty With Vincent Mason","5":"89","6":"40","7":"NA","8":"29"},{"1":"2026-12-26","2":"85","3":"Donchella","4":"Don Toliver","5":"59","6":"59","7":"NA","8":"2"},{"1":"2026-12-26","2":"86","3":"$100,000,000","4":"Don Toliver","5":"51","6":"51","7":"NA","8":"2"},{"1":"2026-12-26","2":"87","3":"Draw You Out","4":"Noah Kahan","5":"87","6":"25","7":"NA","8":"11"},{"1":"2026-12-26","2":"88","3":"Bloodstream","4":"Alyssa Grace","5":"92","6":"45","7":"NA","8":"24"},{"1":"2026-12-26","2":"89","3":"Centerstage","4":"Don Toliver Featuring Roy Blair","5":"45","6":"45","7":"NA","8":"2"},{"1":"2026-12-26","2":"90","3":"2 Much $","4":"Don Toliver Featuring The-Dream","5":"58","6":"58","7":"NA","8":"2"},{"1":"2026-12-26","2":"91","3":"Cold Shoulder","4":"Drake, Don Toliver & Yebba","5":"91","6":"18","7":"NA","8":"11"},{"1":"2026-12-26","2":"92","3":"My Moon My Man","4":"FINNEAS","5":"100","6":"92","7":"NA","8":"3"},{"1":"2026-12-26","2":"93","3":"Solar Eclipse","4":"Drake & Don Toliver","5":"96","6":"5","7":"NA","8":"11"},{"1":"2026-12-26","2":"94","3":"Burn This Shit Down","4":"Travis Scott","5":"85","6":"61","7":"NA","8":"4"},{"1":"2026-12-26","2":"95","3":"Anytime Soon","4":"Jason Aldean","5":"-","6":"86","7":"NA","8":"6"},{"1":"2026-12-26","2":"96","3":"Get To Drinkin'","4":"Zach John King","5":"98","6":"53","7":"NA","8":"15"},{"1":"2026-12-26","2":"97","3":"Cowgirl","4":"Shaboozey","5":"-","6":"42","7":"NA","8":"23"},{"1":"2026-12-26","2":"98","3":"Unethical","4":"Faouzia","5":"-","6":"83","7":"NA","8":"5"},{"1":"2026-12-26","2":"99","3":"Give It All","4":"BigXthaPlug","5":"-","6":"99","7":"NA","8":"1"},{"1":"2026-12-26","2":"100","3":"Dance With Me","4":"Bruno Mars","5":"-","6":"42","7":"NA","8":"7"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -368,105 +385,117 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="scraper-function-starts-here" class="level2">
 <h2 class="anchored" data-anchor-id="scraper-function-starts-here">Scraper function starts here</h2>
-<p>Since the Hot 100 and Billboard 200 (albums) are structured the same, I turn the scraper into a function and run it on a list of charts. I only do the two, though I could theoretically capture the other charts like <a href="https://www.billboard.com/charts/artist-100/">Artist 100</a>. To get the archive, I would have to subscribe.</p>
-<p>It is this code that is duplicated in <a href="action_scrape_charts.R">action_scrape_charts.R</a></p>
+<p>Since the Hot 100 and Billboard 200 (albums) are structured the same, I turn the scraper into a function and run it on a list of charts. I only do the two, though I could theoretically capture the other charts like <a href="https://www.billboard.com/charts/artist-100/">Artist 100</a>. It would be challenging to do without subscribing.</p>
+<p>It is this code that is duplicated in <a href="action_scrape_charts.R">action_scrape_charts.R</a>, although there are some differences here to allow for testing.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (chart <span class="cf">in</span> charts_list) {</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Sets edition flag</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  edition_current <span class="ot">&lt;-</span> <span class="st">""</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (edition_flag <span class="sc">==</span> T) edition_page <span class="ot">&lt;-</span> edition_request <span class="cf">else</span> edition_page <span class="ot">&lt;-</span> edition_current</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># make the url</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  scrape_url <span class="ot">&lt;-</span> <span class="fu">paste</span>(</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://www.billboard.com/charts/"</span>,</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  chart,</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"/"</span>,</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  edition_page,</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">sep =</span> <span class="st">""</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="co"># get initial scrape</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  scrape_first <span class="ot">&lt;-</span> <span class="fu">read_html</span>(scrape_url)</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  <span class="co"># pull date from scrape</span></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  chart_date <span class="ot">&lt;-</span> scrape_first <span class="sc">|&gt;</span> </span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_element</span>(<span class="st">"div#chart-date-picker"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_attr</span>(<span class="st">"data-date"</span>)</span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># pull year from scrape</span></span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>  chart_year <span class="ot">&lt;-</span> <span class="fu">year</span>(chart_date)</span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># process results into a tibble</span></span>
-<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>  scrape_tibble <span class="ot">&lt;-</span> scrape_first <span class="sc">|&gt;</span> </span>
-<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_elements</span>(<span class="st">"ul.o-chart-results-list-row"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_text2</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as_tibble</span>()</span>
-<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>  <span class="co"># process first row</span></span>
-<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>  scrape_toprow <span class="ot">&lt;-</span> scrape_tibble <span class="sc">|&gt;</span></span>
-<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(value, <span class="st">" NEW</span><span class="sc">\n</span><span class="st">NEW|LW</span><span class="sc">\n</span><span class="st">|PEAK</span><span class="sc">\n</span><span class="st">|WEEKS ON CHART</span><span class="sc">\n</span><span class="st">|WEEKS AT NO. 1</span><span class="sc">\n</span><span class="st">|WEEKS</span><span class="sc">\n</span><span class="st">"</span>),</span>
-<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(data_cleaned, <span class="st">" RE- ENTRY</span><span class="sc">\n</span><span class="st">|RE- ENTRY|RE-ENTRY"</span>),</span>
-<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_extract</span>(data_cleaned, <span class="st">"^((?:[^</span><span class="sc">\n</span><span class="st">]*</span><span class="sc">\n</span><span class="st">){6}[^</span><span class="sc">\n</span><span class="st">]*)"</span>) <span class="co"># sevens</span></span>
-<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
-<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(data_cleaned, value) <span class="sc">|&gt;</span></span>
-<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">separate</span>(</span>
-<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>      <span class="at">col =</span> data_cleaned,</span>
-<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>      <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>,</span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>      <span class="at">into =</span> <span class="fu">c</span>(</span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>        <span class="st">"current_week"</span>,</span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>        <span class="st">"title"</span>,</span>
-<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>        <span class="st">"performer"</span>,</span>
-<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>        <span class="st">"last_week"</span>,</span>
-<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>        <span class="st">"peak_pos"</span>,</span>
-<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wks_at_no1"</span>,</span>
-<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wks_on_chart"</span></span>
-<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>      )</span>
-<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>value) <span class="sc">|&gt;</span></span>
-<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">chart_week =</span> chart_date, <span class="at">.before =</span> current_week)</span>
-<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>  <span class="co"># process rest of rows</span></span>
-<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>  scrape_rest <span class="ot">&lt;-</span> scrape_tibble <span class="sc">|&gt;</span></span>
-<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">100</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(value, <span class="st">" NEW</span><span class="sc">\n</span><span class="st">NEW|LW</span><span class="sc">\n</span><span class="st">|PEAK</span><span class="sc">\n</span><span class="st">|WEEKS ON CHART</span><span class="sc">\n</span><span class="st">|WEEKS AT NO. 1</span><span class="sc">\n</span><span class="st">|WEEKS</span><span class="sc">\n</span><span class="st">"</span>),</span>
-<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(data_cleaned, <span class="st">" RE- ENTRY</span><span class="sc">\n</span><span class="st">|RE- ENTRY|RE-ENTRY"</span>),</span>
-<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_extract</span>(data_cleaned, <span class="st">"^((?:[^</span><span class="sc">\n</span><span class="st">]*</span><span class="sc">\n</span><span class="st">){5}[^</span><span class="sc">\n</span><span class="st">]*)"</span>) <span class="co"># sevens</span></span>
-<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
-<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(data_cleaned, value) <span class="sc">|&gt;</span></span>
-<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>    <span class="fu">separate</span>(</span>
-<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>      <span class="at">col =</span> data_cleaned,</span>
-<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>      <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>,</span>
-<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>      <span class="at">into =</span> <span class="fu">c</span>(</span>
-<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>        <span class="st">"current_week"</span>,</span>
-<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>        <span class="st">"title"</span>,</span>
-<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>        <span class="st">"performer"</span>,</span>
-<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>        <span class="st">"last_week"</span>,</span>
-<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>        <span class="st">"peak_pos"</span>,</span>
-<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>        <span class="co"># "wks_at_no1",</span></span>
-<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wks_on_chart"</span></span>
-<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>      )</span>
-<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>value) <span class="sc">|&gt;</span></span>
-<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">chart_week =</span> chart_date, <span class="at">.before =</span> current_week)</span>
-<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>  <span class="co"># bind them</span></span>
-<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a>  scrape_clean <span class="ot">&lt;-</span> scrape_toprow <span class="sc">|&gt;</span> </span>
-<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bind_rows</span>(scrape_rest)</span>
-<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a>  <span class="co"># name path to save file</span></span>
-<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a>  folder_path <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"data-scraped/"</span>, chart, <span class="st">"/"</span>, chart_year, <span class="st">"/"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
-<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a>  <span class="co"># create the directory if it doesn't exist</span></span>
-<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(<span class="fu">here</span>(folder_path))) {<span class="fu">dir.create</span>(<span class="fu">here</span>(folder_path), <span class="at">recursive =</span> <span class="cn">TRUE</span>)}</span>
-<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>  <span class="co"># write the file</span></span>
-<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>  scrape_clean <span class="sc">|&gt;</span> <span class="fu">write_csv</span>(<span class="fu">paste</span>(folder_path, chart_date, <span class="st">".csv"</span>, <span class="at">sep =</span> <span class="st">""</span>))</span>
-<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (chart <span class="cf">in</span> <span class="fu">names</span>(chart_sizes)) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  chart_size <span class="ot">&lt;-</span> chart_sizes[[chart]]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Sets edition flag</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  edition_current <span class="ot">&lt;-</span> <span class="st">""</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (edition_flag <span class="sc">==</span> T) edition_page <span class="ot">&lt;-</span> edition_request <span class="cf">else</span> edition_page <span class="ot">&lt;-</span> edition_current</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># make the url</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  scrape_url <span class="ot">&lt;-</span> <span class="fu">paste</span>(</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"https://www.billboard.com/charts/"</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    chart,</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"/"</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    edition_page,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">""</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># get initial scrape</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  scrape_first <span class="ot">&lt;-</span> <span class="fu">read_html</span>(scrape_url)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="co"># pull date from scrape</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  chart_date <span class="ot">&lt;-</span> scrape_first <span class="sc">|&gt;</span> </span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_element</span>(<span class="st">"div#chart-date-picker"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_attr</span>(<span class="st">"data-date"</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  <span class="co"># pull year from scrape</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  chart_year <span class="ot">&lt;-</span> <span class="fu">year</span>(chart_date)</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  <span class="co"># process results into a tibble</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  scrape_tibble <span class="ot">&lt;-</span> scrape_first <span class="sc">|&gt;</span> </span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_elements</span>(<span class="st">"ul.o-chart-results-list-row"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_text2</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as_tibble</span>()</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>  <span class="co"># process first row</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  scrape_toprow <span class="ot">&lt;-</span> scrape_tibble <span class="sc">|&gt;</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(value, <span class="st">" NEW</span><span class="sc">\n</span><span class="st">NEW|LW</span><span class="sc">\n</span><span class="st">|PEAK</span><span class="sc">\n</span><span class="st">|WEEKS ON CHART</span><span class="sc">\n</span><span class="st">|WEEKS AT NO. 1</span><span class="sc">\n</span><span class="st">|WEEKS</span><span class="sc">\n</span><span class="st">"</span>),</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(data_cleaned, <span class="st">" RE- ENTRY</span><span class="sc">\n</span><span class="st">|RE- ENTRY|RE-ENTRY"</span>),</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_extract</span>(data_cleaned, <span class="st">"^((?:[^</span><span class="sc">\n</span><span class="st">]*</span><span class="sc">\n</span><span class="st">){6}[^</span><span class="sc">\n</span><span class="st">]*)"</span>) <span class="co"># sevens</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(data_cleaned, value) <span class="sc">|&gt;</span></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>    <span class="fu">separate</span>(</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>      <span class="at">col =</span> data_cleaned,</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>      <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>      <span class="at">into =</span> <span class="fu">c</span>(</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>        <span class="st">"current_week"</span>,</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>        <span class="st">"title"</span>,</span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>        <span class="st">"performer"</span>,</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>        <span class="st">"last_week"</span>,</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>        <span class="st">"peak_pos"</span>,</span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wks_at_no1"</span>,</span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wks_on_chart"</span></span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>value) <span class="sc">|&gt;</span></span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">chart_week =</span> chart_date, <span class="at">.before =</span> current_week)</span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>  <span class="co"># process rest of rows</span></span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>  scrape_rest <span class="ot">&lt;-</span> scrape_tibble <span class="sc">|&gt;</span></span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">2</span><span class="sc">:</span>chart_size) <span class="sc">|&gt;</span></span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(value, <span class="st">"WEEKS AT NO</span><span class="sc">\\</span><span class="st">. 1</span><span class="sc">\n</span><span class="st">[0-9-]+</span><span class="sc">\n</span><span class="st">"</span>),</span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(data_cleaned, <span class="st">" NEW</span><span class="sc">\n</span><span class="st">NEW|LW</span><span class="sc">\n</span><span class="st">|PEAK</span><span class="sc">\n</span><span class="st">|WEEKS ON CHART</span><span class="sc">\n</span><span class="st">|WEEKS</span><span class="sc">\n</span><span class="st">"</span>),</span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_remove_all</span>(data_cleaned, <span class="st">" RE- ENTRY</span><span class="sc">\n</span><span class="st">|RE- ENTRY|RE-ENTRY"</span>),</span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>      <span class="at">data_cleaned =</span> <span class="fu">str_extract</span>(data_cleaned, <span class="st">"^((?:[^</span><span class="sc">\n</span><span class="st">]*</span><span class="sc">\n</span><span class="st">){5}[^</span><span class="sc">\n</span><span class="st">]*)"</span>) <span class="co"># sevens</span></span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(data_cleaned, value) <span class="sc">|&gt;</span></span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>    <span class="fu">separate</span>(</span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>      <span class="at">col =</span> data_cleaned,</span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>      <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>      <span class="at">into =</span> <span class="fu">c</span>(</span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>        <span class="st">"current_week"</span>,</span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>        <span class="st">"title"</span>,</span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>        <span class="st">"performer"</span>,</span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>        <span class="st">"last_week"</span>,</span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a>        <span class="st">"peak_pos"</span>,</span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>        <span class="co"># "wks_at_no1",</span></span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wks_on_chart"</span></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>value) <span class="sc">|&gt;</span></span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">chart_week =</span> chart_date, <span class="at">.before =</span> current_week)</span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a>  <span class="co"># bind them</span></span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>  scrape_clean <span class="ot">&lt;-</span> scrape_toprow <span class="sc">|&gt;</span> </span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bind_rows</span>(scrape_rest)</span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>  <span class="co"># this checks charts size and stops if it is short</span></span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>  <span class="co"># this can break earlier charts that were not 100 or 200</span></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>  <span class="co"># if (!identical(scrape_clean$current_week, as.character(seq_len(chart_size)))) {</span></span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>  <span class="co">#   stop(sprintf("Incomplete %s chart for %s: expected ranks 1 to %d", chart, chart_date, chart_size))</span></span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>  <span class="co"># }</span></span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>  <span class="co"># name path to save file</span></span>
+<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a>  <span class="co"># there is a flag to save test files if needed</span></span>
+<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (test_flag <span class="sc">==</span> T) folder_path <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"data-test/"</span>, chart, <span class="st">"/"</span>, chart_year, <span class="st">"/"</span>, <span class="at">sep =</span> <span class="st">""</span>) <span class="cf">else</span></span>
+<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a>  folder_path <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"data-scraped/"</span>, chart, <span class="st">"/"</span>, chart_year, <span class="st">"/"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a>  <span class="co"># create the directory if it doesn't exist</span></span>
+<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(<span class="fu">here</span>(folder_path))) {<span class="fu">dir.create</span>(<span class="fu">here</span>(folder_path), <span class="at">recursive =</span> <span class="cn">TRUE</span>)}</span>
+<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a>  <span class="co"># write the file</span></span>
+<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a>  <span class="co"># often commented to avoid overwriting during testing</span></span>
+<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>  <span class="co"># scrape_clean |&gt; write_csv(paste(folder_path, chart_date, ".csv", sep = ""))</span></span>
+<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 
@@ -552,7 +581,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -561,8 +591,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -576,6 +667,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -738,44 +830,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -873,6 +975,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

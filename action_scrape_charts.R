@@ -9,10 +9,11 @@ library(lubridate)
 library(here)
 
 # Charts list
-charts_list <- c("hot-100", "billboard-200")
+chart_sizes <- c("hot-100" = 100L, "billboard-200" = 200L)
 
 # The loop to pull each chart
-for (chart in charts_list) {
+for (chart in names(chart_sizes)) {
+  chart_size <- chart_sizes[[chart]]
   
   # make the url
   scrape_url <- paste(
@@ -66,9 +67,10 @@ for (chart in charts_list) {
   
   # process rest of rows
   scrape_rest <- scrape_tibble |>
-    slice(2:100) |> 
+    slice(2:chart_size) |>
     mutate(
-      data_cleaned = str_remove_all(value, " NEW\nNEW|LW\n|PEAK\n|WEEKS ON CHART\n|WEEKS AT NO. 1\n|WEEKS\n"),
+      data_cleaned = str_remove_all(value, "WEEKS AT NO\\. 1\n[0-9-]+\n"),
+      data_cleaned = str_remove_all(data_cleaned, " NEW\nNEW|LW\n|PEAK\n|WEEKS ON CHART\n|WEEKS\n"),
       data_cleaned = str_remove_all(data_cleaned, " RE- ENTRY\n|RE- ENTRY|RE-ENTRY"),
       data_cleaned = str_extract(data_cleaned, "^((?:[^\n]*\n){5}[^\n]*)") # sevens
     ) |> 
@@ -92,6 +94,10 @@ for (chart in charts_list) {
   # bind them
   scrape_clean <- scrape_toprow |> 
     bind_rows(scrape_rest)
+
+  if (!identical(scrape_clean$current_week, as.character(seq_len(chart_size)))) {
+    stop(sprintf("Incomplete %s chart for %s: expected ranks 1 to %d", chart, chart_date, chart_size))
+  }
   
   # name path to save file
   folder_path <- paste("data-scraped/", chart, "/", chart_year, "/", sep = "")
