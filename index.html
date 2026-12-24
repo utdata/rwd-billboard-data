@@ -104,6 +104,18 @@ ul.task-list li input[type="checkbox"] {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Billboard Data</a> 
+        <div class="sidebar-tools-main">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://github.com/utdata/rwd-billboard-data">
+            Source Code
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -163,11 +175,13 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#to-current" id="toc-to-current" class="nav-link" data-scroll-target="#to-current">2022 to current</a></li>
   <li><a href="#archive-from-before-2022" id="toc-archive-from-before-2022" class="nav-link" data-scroll-target="#archive-from-before-2022">Archive from before 2022</a></li>
-  <li><a href="#known-hot-100-data-errors" id="toc-known-hot-100-data-errors" class="nav-link" data-scroll-target="#known-hot-100-data-errors">Known Hot 100 data errors</a></li>
+  <li><a href="#known-data-errors" id="toc-known-data-errors" class="nav-link" data-scroll-target="#known-data-errors">Known data errors</a></li>
   </ul></li>
-  <li><a href="#billboard-200" id="toc-billboard-200" class="nav-link" data-scroll-target="#billboard-200">Billboard 200</a>
+  <li><a href="#billboard-200" id="toc-billboard-200" class="nav-link" data-scroll-target="#billboard-200">Billboard 200</a></li>
+  <li><a href="#known-data-errors-1" id="toc-known-data-errors-1" class="nav-link" data-scroll-target="#known-data-errors-1">Known data errors</a>
   <ul class="collapse">
-  <li><a href="#known-billboard-200-data-errors" id="toc-known-billboard-200-data-errors" class="nav-link" data-scroll-target="#known-billboard-200-data-errors">Known Billboard 200 data errors</a></li>
+  <li><a href="#hot-100-errors" id="toc-hot-100-errors" class="nav-link" data-scroll-target="#hot-100-errors">Hot 100 errors</a></li>
+  <li><a href="#billboard-200-data-errors" id="toc-billboard-200-data-errors" class="nav-link" data-scroll-target="#billboard-200-data-errors">Billboard 200 data errors</a></li>
   </ul></li>
   <li><a href="#recent-updates" id="toc-recent-updates" class="nav-link" data-scroll-target="#recent-updates">Recent updates</a></li>
   </ul></li>
@@ -226,14 +240,9 @@ ul.task-list li input[type="checkbox"] {
 <li>The Wednesday, January 3, 2018 edition was restored from the <a href="data-download/py-hot100/hot-100-2018.csv">2018 Python scrape</a>. The source uses <code>0</code> for entries without a previous rank, which the Hot 100 archive records as <code>NA</code>.</li>
 </ul>
 </section>
-<section id="known-hot-100-data-errors" class="level3">
-<h3 class="anchored" data-anchor-id="known-hot-100-data-errors">Known Hot 100 data errors</h3>
+<section id="known-data-errors" class="level3">
+<h3 class="anchored" data-anchor-id="known-data-errors">Known data errors</h3>
 <p>TLDR: My data matches what is currently online, or what was online when I checked it. It’s difficult to check new errors since past charts are behind a paywall now, but I have re-scraped past examples in testing.</p>
-<ul>
-<li>There are a couple of records for “Rainy Night In Georgia/Rubberneckin’” by Brook Benton, which <a href="https://data.world/kcmillersean/billboard-hot-100-1958-2017/discuss/billboard-hot-100-1958-2017/me2tkmbx#kex5mx5n">some think</a> is a mistake. Elvis’ “Rubberneckin’” appears higher in these same weeks. As of 2022-07-23 the data appears this way online for <a href="https://www.billboard.com/charts/hot-100/1970-01-10/">1970-01-10</a> and <a href="https://www.billboard.com/charts/hot-100/1970-01-17/">1970-01-17</a> charts.</li>
-<li><a href="https://data.world/kcmillersean/billboard-hot-100-1958-2017/discuss/billboard-hot-100-1958-2017/me2tkmbx#emfy2p2n">This comment</a> on the data.world collection: “Just another heads up for anyone using this dataset. The charts for 1961 contain another error. The Pips”Every Beat Of My Heart” is duplicated twice in some of the weekly charts, except the duplicates are credited to Gladys Knight &amp; The Pips. The original 1961 release was credited to only Pips or The Pips, later re-releases of the song in the 70s reflect the band’s change of name.” I have confirmed the double entries in this data set and currently online at Billboard, but have not researched the possible reasons why.</li>
-<li>In October 2026, a user of this repo noticed that some current_week values were duplicated … like there were two rows with the rank “123” for the week “1968-06-01” in the Billboard 200. I checked to see how often this happens, and there are 35 instances for the Billboard 200 and 29 instances in the Hot 100. In some cases it is a different song with the same <code>current_week</code> value, in other cases it is pure duplication of a row or rows which means there are probably missing records. For instance, the charts for 1984-09-22 lists the “Touch,Eurythmics” four times at <code>current_week == 85</code>. That means there are probably three missing songs and who knows if the rest are the correct rank? THAT ALL SAID: The data we have here is what is also currently online. There is an accounting of this in <a href="./03-check-charts.html#duplicate-ranks-within-weeks">03-check-charts</a></li>
-</ul>
 </section>
 </section>
 <section id="billboard-200" class="level2">
@@ -241,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
 <p>The chart scraping script also collects the <a href="https://www.billboard.com/charts/billboard-200/">Billboard 200</a> each week in to <code>data-scraped/billboard-200</code> stored by date, and the chart combine script builds a current archive saved as <a href="data-out/billboard-200-current.csv">data-out/billboard-200-current.csv</a>.</p>
 <p>The combine script taps a processed archive file for charts pre-2020, explained below.</p>
 <blockquote class="blockquote">
-<p>The following scripts won’t work anymore. It would be nice to build the pre-2020 archive from my own R scrapes, but I haven’t done that as yet.</p>
+<p>The python scripts won’t work anymore. It would be nice to build the pre-2020 archive from my own R scrapes, but I haven’t done that as yet.</p>
 </blockquote>
 <ul>
 <li>01-build-archive-billboard200 is a python Jupyter Notebook that downloads the files one year at a time. The resulting files are saved in <code>data</code>. There are two significant issues to be aware of:</li>
@@ -249,22 +258,33 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>This process will no longer work because the python package is broken.</strong> It no longer understands previousDate. The original data has been moved to <code>data-download/py-billboard-200</code> and the fixed data is in <code>data-process/billboard200</code>.</li>
 <li><a href="https://utdata.github.io/rwd-billboard-data/02-billboard200-combine.html">02-billboard200-combine</a> is an R notebook used to combine the data. I used this notebook to find problems and then manually cleaned files, which are stored in <code>data-process/billboard200/</code>. Combined data is in <code>data-out/billboard200.csv</code>.</li>
 </ul>
-<section id="known-billboard-200-data-errors" class="level3">
-<h3 class="anchored" data-anchor-id="known-billboard-200-data-errors">Known Billboard 200 data errors</h3>
+</section>
+<section id="known-data-errors-1" class="level2">
+<h2 class="anchored" data-anchor-id="known-data-errors-1">Known data errors</h2>
+<section id="hot-100-errors" class="level3">
+<h3 class="anchored" data-anchor-id="hot-100-errors">Hot 100 errors</h3>
+<ul>
+<li>There are a couple of records for “Rainy Night In Georgia/Rubberneckin’” by Brook Benton, which <a href="https://data.world/kcmillersean/billboard-hot-100-1958-2017/discuss/billboard-hot-100-1958-2017/me2tkmbx#kex5mx5n">some think</a> is a mistake. Elvis’ “Rubberneckin’” appears higher in these same weeks. As of 2022-07-23 the data appears this way online for <a href="https://www.billboard.com/charts/hot-100/1970-01-10/">1970-01-10</a> and <a href="https://www.billboard.com/charts/hot-100/1970-01-17/">1970-01-17</a> charts.</li>
+<li><a href="https://data.world/kcmillersean/billboard-hot-100-1958-2017/discuss/billboard-hot-100-1958-2017/me2tkmbx#emfy2p2n">This comment</a> on the data.world collection: “Just another heads up for anyone using this dataset. The charts for 1961 contain another error. The Pips”Every Beat Of My Heart” is duplicated twice in some of the weekly charts, except the duplicates are credited to Gladys Knight &amp; The Pips. The original 1961 release was credited to only Pips or The Pips, later re-releases of the song in the 70s reflect the band’s change of name.” I have confirmed the double entries in this data set and currently online at Billboard, but have not researched the possible reasons why.</li>
+<li>In October 2026, a user of this repo noticed that some current_week values were duplicated … like there were two rows with the rank “123” for the week “1968-06-01” in the Billboard 200. I checked to see how often this happens, and there are 35 instances for the Billboard 200 and 29 instances in the Hot 100. In some cases it is a different song with the same <code>current_week</code> value, in other cases it is pure duplication of a row or rows which means there are probably missing records. For instance, the charts for 1984-09-22 lists the “Touch,Eurythmics” four times at <code>current_week == 85</code>. That means there are probably three missing songs and who knows if the rest are the correct rank? THAT ALL SAID: The data we have here is what is also currently online. There is an accounting of this in <a href="./03-check-charts.html#duplicate-ranks-within-weeks">03-check-charts</a>.</li>
+</ul>
+</section>
+<section id="billboard-200-data-errors" class="level3">
+<h3 class="anchored" data-anchor-id="billboard-200-data-errors">Billboard 200 data errors</h3>
 <ul>
 <li>The first five weeks in the history have only 175 rows but that matches what is online. This is not really an error, but of note.</li>
 <li>There are <strong>only 191 records for 1967-09-16</strong>. The chart is also incorrect online, missing records 153, 154, 182, 184, 192, 193, 195, 196 and 197.</li>
+<li>As noted in the Hot 100 errors, there are 29 instances were a <code>chart_week</code> appears more than once. The details are noted in <a href="./03-check-charts.html#duplicate-ranks-within-weeks">03-check-charts</a>. All these errors are in the original source data.</li>
 </ul>
 </section>
 </section>
 <section id="recent-updates" class="level2">
 <h2 class="anchored" data-anchor-id="recent-updates">Recent updates</h2>
-<blockquote class="blockquote">
-<p><strong>September 2026</strong>: Scraper updated after Billboard added a “WEEKS AT NO. 1” to the top row of all their charts. I also converted to Quarto from RNotebooks.</p>
-</blockquote>
-<blockquote class="blockquote">
-<p><strong>June 2023</strong>: The combine action was updated to create a modified version of Hot 100 for an assignment.</p>
-</blockquote>
+<ul>
+<li><strong>December 2026</strong>: The scraper update made in September broke the Billboard 200 processing, clipping the chart at 100 rows. Thanks for <span class="citation" data-cites="ghostrocket">@ghostrocket</span> for catching this and providing fixes. All missing data has been restored. I explore some other issues with older data at the same time, as noted above.</li>
+<li><strong>September 2026</strong>: Scraper updated after Billboard added a “WEEKS AT NO. 1” to the top row of all their charts. I also converted to Quarto from RNotebooks.</li>
+<li><strong>June 2023</strong>: The combine action was updated to create a modified version of Hot 100 for an assignment.</li>
+</ul>
 
 
 </section>
