@@ -8,6 +8,11 @@ project:
 website:
   title: "Billboard Data"
   sidebar:
+    tools:
+      - icon: github
+        menu:
+          - text: Source Code
+            href: https://github.com/utdata/rwd-billboard-data
     contents:
       - href: index.qmd
         text: Home

@@ -45,13 +45,9 @@ How it comes together:
 - **notebooks/02-hot100-archive**: Combines different data sources to create the complete archive, saved into the `data-out` folder.
 - The Wednesday, January 3, 2018 edition was restored from the [2018 Python scrape](data-download/py-hot100/hot-100-2018.csv). The source uses `0` for entries without a previous rank, which the Hot 100 archive records as `NA`.
 
-### Known Hot 100 data errors
+### Known data errors
 
 TLDR: My data matches what is currently online, or what was online when I checked it. It's difficult to check new errors since past charts are behind a paywall now, but I have re-scraped past examples in testing.
-
-- There are a couple of records for "Rainy Night In Georgia/Rubberneckin'" by Brook Benton, which [some think](https://data.world/kcmillersean/billboard-hot-100-1958-2017/discuss/billboard-hot-100-1958-2017/me2tkmbx#kex5mx5n) is a mistake. Elvis' "Rubberneckin'" appears higher in these same weeks. As of 2022-07-23 the data appears this way online for [1970-01-10](https://www.billboard.com/charts/hot-100/1970-01-10/) and [1970-01-17](https://www.billboard.com/charts/hot-100/1970-01-17/) charts.
-- [This comment](https://data.world/kcmillersean/billboard-hot-100-1958-2017/discuss/billboard-hot-100-1958-2017/me2tkmbx#emfy2p2n) on the data.world collection: "Just another heads up for anyone using this dataset. The charts for 1961 contain another error. The Pips "Every Beat Of My Heart" is duplicated twice in some of the weekly charts, except the duplicates are credited to Gladys Knight & The Pips. The original 1961 release was credited to only Pips or The Pips, later re-releases of the song in the 70s reflect the band's change of name." I have confirmed the double entries in this data set and currently online at Billboard, but have not researched the possible reasons why.
-- In October 2026, a user of this repo noticed that some current_week values were duplicated ... like there were two rows with the rank "123" for the week "1968-06-01" in the Billboard 200. I checked to see how often this happens, and there are 35 instances for the Billboard 200 and 29 instances in the Hot 100. In some cases it is a different song with the same `current_week` value, in other cases it is pure duplication of a row or rows which means there are probably missing records. For instance, the charts for 1984-09-22 lists the "Touch,Eurythmics" four times at `current_week == 85`. That means there are probably three missing songs and who knows if the rest are the correct rank? THAT ALL SAID: The data we have here is what is also currently online. There is an accounting of this in [03-check-charts](03-check-charts.qmd#duplicate-ranks-within-weeks)
 
 ## Billboard 200
 
@@ -59,7 +55,7 @@ The chart scraping script also collects the [Billboard 200](https://www.billboar
 
 The combine script taps a processed archive file for charts pre-2020, explained below.
 
-> The following scripts won't work anymore. It would be nice to build the pre-2020 archive from my own R scrapes, but I haven't done that as yet.
+> The python scripts won't work anymore. It would be nice to build the pre-2020 archive from my own R scrapes, but I haven't done that as yet.
 
 -  01-build-archive-billboard200 is a python Jupyter Notebook that downloads the files one year at a time. The resulting files are saved in `data`. 
 There are two significant issues to be aware of:
@@ -67,15 +63,24 @@ There are two significant issues to be aware of:
   - **This process will no longer work because the python package is broken.** It no longer understands previousDate. The original data has been moved to `data-download/py-billboard-200` and the fixed data is in `data-process/billboard200`.
 - [02-billboard200-combine](https://utdata.github.io/rwd-billboard-data/02-billboard200-combine.html) is an R notebook used to combine the data. I used this notebook to find problems and then manually cleaned files, which are stored in `data-process/billboard200/`. Combined data is in `data-out/billboard200.csv`.
 
-### Known Billboard 200 data errors
+## Known data errors
+
+### Hot 100 errors
+
+- There are a couple of records for "Rainy Night In Georgia/Rubberneckin'" by Brook Benton, which [some think](https://data.world/kcmillersean/billboard-hot-100-1958-2017/discuss/billboard-hot-100-1958-2017/me2tkmbx#kex5mx5n) is a mistake. Elvis' "Rubberneckin'" appears higher in these same weeks. As of 2022-07-23 the data appears this way online for [1970-01-10](https://www.billboard.com/charts/hot-100/1970-01-10/) and [1970-01-17](https://www.billboard.com/charts/hot-100/1970-01-17/) charts.
+- [This comment](https://data.world/kcmillersean/billboard-hot-100-1958-2017/discuss/billboard-hot-100-1958-2017/me2tkmbx#emfy2p2n) on the data.world collection: "Just another heads up for anyone using this dataset. The charts for 1961 contain another error. The Pips "Every Beat Of My Heart" is duplicated twice in some of the weekly charts, except the duplicates are credited to Gladys Knight & The Pips. The original 1961 release was credited to only Pips or The Pips, later re-releases of the song in the 70s reflect the band's change of name." I have confirmed the double entries in this data set and currently online at Billboard, but have not researched the possible reasons why.
+- In October 2026, a user of this repo noticed that some current_week values were duplicated ... like there were two rows with the rank "123" for the week "1968-06-01" in the Billboard 200. I checked to see how often this happens, and there are 35 instances for the Billboard 200 and 29 instances in the Hot 100. In some cases it is a different song with the same `current_week` value, in other cases it is pure duplication of a row or rows which means there are probably missing records. For instance, the charts for 1984-09-22 lists the "Touch,Eurythmics" four times at `current_week == 85`. That means there are probably three missing songs and who knows if the rest are the correct rank? THAT ALL SAID: The data we have here is what is also currently online. There is an accounting of this in [03-check-charts](03-check-charts.qmd#duplicate-ranks-within-weeks).
+
+### Billboard 200 data errors
 
 - The first five weeks in the history have only 175 rows but that matches what is online. This is not really an error, but of note.
 - There are **only 191 records for 1967-09-16**. The chart is also incorrect online, missing records 153, 154, 182, 184, 192, 193, 195, 196 and 197.
+- As noted in the Hot 100 errors, there are 29 instances were a `chart_week` appears more than once. The details are noted in [03-check-charts](03-check-charts.qmd#duplicate-ranks-within-weeks). All these errors are in the original source data.
 
 ## Recent updates
 
-> **September 2026**: Scraper updated after Billboard added a "WEEKS AT NO. 1" to the top row of all their charts. I also converted to Quarto from RNotebooks.
-
-> **June 2023**: The combine action was updated to create a modified version of Hot 100 for an assignment.
+- **December 2026**: The scraper update made in September broke the Billboard 200 processing, clipping the chart at 100 rows. Thanks for @ghostrocket for catching this and providing fixes. All missing data has been restored. I explore some other issues with older data at the same time, as noted above.
+- **September 2026**: Scraper updated after Billboard added a "WEEKS AT NO. 1" to the top row of all their charts. I also converted to Quarto from RNotebooks.
+- **June 2023**: The combine action was updated to create a modified version of Hot 100 for an assignment.
 
 
