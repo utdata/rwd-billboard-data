@@ -10,12 +10,10 @@ Charts I'm using this on are [Billboard Hot 100](https://www.billboard.com/chart
 
 A compilation of the resulting files are handled in a different script.
 
-> This same concept is used with the Github Action version that scrapes only the current chart: `action_scrape_charts.R`.
-
-> The "write_rds" step is commented out so files are not overwritten unless purposely changes.
+> This same concept is used with the Github Action version that scrapes only the current chart: `action_scrape_charts.R`. There are some differences here to allow for testing and the like.
 
 ::: callout
-This could process be more efficient. I wish I had one scraper function using if/else to deal with the extra variable in the first row. I don't like repeating that cleaning code.
+This could process be more efficient. I wish I had one scraper function using if/else to deal with the extra variable in the first row. I don't like repeating that cleaning code. I guess I could split into different functions.
 :::
 
 ## Setup
@@ -23,29 +21,29 @@ This could process be more efficient. I wish I had one scraper function using if
 ```{r setup, echo=T, results='hide', message=F, warning=F}
 library(tidyverse)
 library(rvest)
-library(lubridate)
 library(here)
 ```
 
 
-## Set up the list of charts
+## Set up variables
 
-This comes from the url of the chart, like "hot-100" from `https://www.billboard.com/charts/hot-100/`.
-
-```{r charts-list}
-chart_sizes <- c("hot-100" = 100L, "billboard-200" = 200L)
-```
-
-## Date options
-
-I set up some flags to get a specific date or the current date. I won't need this with the final Github Action
-
-- `F` pulls the current chart
-- ~~`T` pulls the chart that is noted in the `edition_request` object~~ This won't work anymore because old charts are behind a paywall.
+We have to set up a few things to manage each chart and for testing.
 
 ```{r flags}
-edition_request <- "2026-09-19"
+# lists chart sizes available to check for incomplete charts
+chart_sizes <- c("hot-100" = 100L, "billboard-200" = 200L)
+
+## The rest of these are for testing ##
+
+# If test_flag is T then writes go to a testing directory
+test_flag <- F
+# set if you want a specific date of a chart instead of current
 edition_flag <- F
+# set the date of the chart you want
+edition_request <- "1960-03-14"
+# set a specific chart for testing
+# charts are hot-100 or billboard-200
+chart <- "hot-100"
 ```
 
 ## Scrape a single file
@@ -53,10 +51,23 @@ edition_flag <- F
 Here I work out how to scrape the Hot 100 table.
 
 ```{r}
-main_url <- "https://www.billboard.com/charts/hot-100/"
+chart_size <- chart_sizes[[chart]]
+
+# Sets edition flag
+edition_current <- ""
+if (edition_flag == T) edition_page <- edition_request else edition_page <- edition_current
+
+# make the url
+scrape_url <- paste(
+  "https://www.billboard.com/charts/",
+  chart,
+  "/",
+  edition_page,
+  sep = ""
+)
 
 # get initial scrape
-scrape_first <- read_html(main_url)
+scrape_first <- read_html(scrape_url)
 
 # pull date from scrape
 chart_date <- scrape_first |> 
@@ -111,7 +122,7 @@ Here we process the other 99 rows as a 6-column table. Former chart-toppers can 
 
 ```{r}
 scrape_rest <- scrape_tibble |>
-  slice(2:100) |>
+  slice(2:chart_size) |>
   mutate(
     data_cleaned = str_remove_all(value, "WEEKS AT NO\\. 1\n[0-9-]+\n"),
     data_cleaned = str_remove_all(data_cleaned, " NEW\nNEW|LW\n|PEAK\n|WEEKS ON CHART\n|WEEKS\n"),
@@ -138,11 +149,17 @@ scrape_rest <- scrape_tibble |>
 
 ### Bind them together
 
-Now we put those two together to for a single 100-row table.
+Now we put those two together to for a single table.
 
 ```{r}
 scrape_clean <- scrape_toprow |> 
   bind_rows(scrape_rest)
+
+# this checks charts size and stops if it is short
+# this can break earlier charts that don't have perfect rank sequences, and there are many
+# if (!identical(scrape_clean$current_week, as.character(seq_len(chart_size)))) {
+#   stop(sprintf("Incomplete %s chart for %s: expected ranks 1 to %d", chart, chart_date, chart_size))
+# }
 
 scrape_clean
 ```
@@ -151,9 +168,9 @@ Most rows have NA for `wks_at_no1`.
 
 ## Scraper function starts here
 
-Since the Hot 100 and Billboard 200 (albums) are structured the same, I turn the scraper into a function and run it on a list of charts. I only do the two, though I could theoretically capture the other charts like [Artist 100](https://www.billboard.com/charts/artist-100/). To get the archive, I would have to subscribe.
+Since the Hot 100 and Billboard 200 (albums) are structured the same, I turn the scraper into a function and run it on a list of charts. I only do the two, though I could theoretically capture the other charts like [Artist 100](https://www.billboard.com/charts/artist-100/). It would be challenging to do without subscribing.
 
-It is this code that is duplicated in [action_scrape_charts.R](action_scrape_charts.R)
+It is this code that is duplicated in [action_scrape_charts.R](action_scrape_charts.R), although there are some differences here to allow for testing.
 
 ```{r}
 for (chart in names(chart_sizes)) {
@@ -165,11 +182,11 @@ for (chart in names(chart_sizes)) {
 
   # make the url
   scrape_url <- paste(
-  "https://www.billboard.com/charts/",
-  chart,
-  "/",
-  edition_page,
-  sep = ""
+    "https://www.billboard.com/charts/",
+    chart,
+    "/",
+    edition_page,
+    sep = ""
   )
   
   # get initial scrape
@@ -244,18 +261,26 @@ for (chart in names(chart_sizes)) {
   scrape_clean <- scrape_toprow |> 
     bind_rows(scrape_rest)
 
-  if (!identical(scrape_clean$current_week, as.character(seq_len(chart_size)))) {
-    stop(sprintf("Incomplete %s chart for %s: expected ranks 1 to %d", chart, chart_date, chart_size))
-  }
+
+  # this checks charts size and stops if it is short
+  # this can break earlier charts that were not 100 or 200
+  # if (!identical(scrape_clean$current_week, as.character(seq_len(chart_size)))) {
+  #   stop(sprintf("Incomplete %s chart for %s: expected ranks 1 to %d", chart, chart_date, chart_size))
+  # }
 
   # name path to save file
+  # there is a flag to save test files if needed
+  if (test_flag == T) folder_path <- paste("data-test/", chart, "/", chart_year, "/", sep = "") else
   folder_path <- paste("data-scraped/", chart, "/", chart_year, "/", sep = "")
   
   # create the directory if it doesn't exist
   if (!dir.exists(here(folder_path))) {dir.create(here(folder_path), recursive = TRUE)}
   
   # write the file
-  scrape_clean |> write_csv(paste(folder_path, chart_date, ".csv", sep = ""))
+  # often commented to avoid overwriting during testing
+  # scrape_clean |> write_csv(paste(folder_path, chart_date, ".csv", sep = ""))
 
 }
 ```
+
+
