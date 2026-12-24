@@ -9,7 +9,6 @@ Check for problems in the combined current archives
 ```{r setup, echo=T, results='hide', message=F, warning=F}
 library(tidyverse)
 library(janitor)
-library(lubridate)
 ```
 
 ## Hot 100
@@ -84,5 +83,100 @@ assign_hot100 |>
   clean_names() |> 
   mutate(chart_week = mdy(chart_week)) |> 
   summary()
+```
+
+## Duplicate ranks within weeks
+
+### bb200 rank checks
+
+In October 2026, a user noted there were some records where the same `current_week` ranking shows up more than once within the same chart. 
+
+An example given was this:
+
+1968-06-01,123,The Everlovin' World Of Eddy Arnold,Eddy Arnold,128,123,15,NA
+1968-06-01,123,"Bill Cosby Is A Very Funny Fellow, Right!",Bill Cosby,120,21,119,NA
+
+So let's look at this ..
+
+```{r}
+# look at rows around it
+bb200 |> 
+  filter(chart_week == "1968-06-01") |> 
+  slice((123-5):(123+4))
+```
+
+So, it looks like there is no "122" and there are two "123".
+
+Let's see how often this happens. The poster said there were more:
+
+```{r}
+bb200_errors <- bb200 |> 
+  count(chart_week, current_week, name = "dupes") |> 
+  filter(dupes > 1)
+
+bb200_errors
+```
+
+Let's see if we can inspect all of them
+
+```{r}
+bb200_error_rows <- bb200_errors |>
+  pmap(\(chart_week, current_week, dupes) {
+    week <- bb200 |> filter(chart_week == .env$chart_week)
+    first_dupe <- match(current_week, week$current_week)
+
+    week |>
+      slice((first_dupe - 1):(first_dupe + .env$dupes + 1)) |>
+      mutate(error_rank = .env$current_week, .before = 1)
+  }) |>
+  list_rbind()
+
+bb200_error_rows
+```
+
+
+### hot100 rank checks
+
+
+Let's also check the Hot 100:
+
+```{r}
+hot100_errors <- hot100 |> 
+  count(chart_week, current_week, name = "dupes") |> 
+  filter(dupes > 1)
+
+hot100_errors
+```
+
+
+```{r}
+hot100_error_rows <- hot100_errors |>
+  pmap(\(chart_week, current_week, dupes) {
+    week <- hot100 |> filter(chart_week == .env$chart_week)
+    first_dupe <- match(current_week, week$current_week)
+
+    week |>
+      slice((first_dupe - 1):(first_dupe + .env$dupes + 1)) |>
+      mutate(error_rank = .env$current_week, .before = 1)
+  }) |>
+  list_rbind()
+
+hot100_error_rows
+```
+
+## Duplicate rows
+
+Related to above, I wanted to see how many records are straight duplications of rows. We see those here.
+
+## bb200 dupe rows
+
+```{r}
+bb200 |> get_dupes()
+```
+
+### hot100 dupe rows
+
+```{r}
+hot100 |> get_dupes()
 ```
 
